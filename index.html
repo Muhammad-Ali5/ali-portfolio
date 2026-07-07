@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Muhammad Ali – AI Engineer, ML & Deep Learning Practitioner, NLP Engineer, Generative AI Developer based in Peshawar, Pakistan.">
+<title>Muhammad Ali — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#020608;
+  --bg1:#040d12;
+  --bg2:#071520;
+  --accent:#00ffcc;
+  --accent2:#0088ff;
+  --accent3:#ff2d78;
+  --gold:#ffd700;
+  --text:#c8e6f0;
+  --muted:#3d6070;
+  --card:rgba(4,18,30,0.85);
+  --border:rgba(0,255,204,0.1);
+  --borderh:rgba(0,255,204,0.3);
+  --glow:rgba(0,255,204,0.12);
+  --glow2:rgba(0,136,255,0.12);
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
+@media(hover:none){body{cursor:auto}.xc,.xcr{display:none!important}}
+
+/* ── CURSOR ── */
+.xc{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:-30px;left:-30px;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:width .2s,height .2s}
+.xcr{width:32px;height:32px;border:1px solid rgba(0,255,204,.5);border-radius:50%;position:fixed;top:-30px;left:-30px;pointer-events:none;z-index:9998;transition:all .2s}
+.xc.h{width:16px;height:16px}.xcr.h{width:52px;height:52px;border-color:var(--accent)}
+
+/* ── CANVAS ── */
+#bgc{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:.9rem clamp(1.5rem,5vw,4rem);background:rgba(2,6,8,0);backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:all .5s}
+nav.sc{background:rgba(2,6,8,.88);backdrop-filter:blur(24px);border-color:var(--border)}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.3rem;color:var(--accent);text-decoration:none;letter-spacing:2px;text-shadow:0 0 20px rgba(0,255,204,.4)}
+.nl{display:flex;align-items:center;gap:1.8rem}
+.nl a{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-decoration:none;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;transition:color .3s;position:relative;padding-bottom:2px}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nl a:hover{color:var(--accent)}.nl a:hover::after{width:100%}
+.nso{display:flex;gap:.6rem}
+.nso a{width:32px;height:32px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .3s;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+.nso a:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,255,204,.06)}
+.ncta{padding:.45rem 1.1rem;border:1px solid var(--accent)!important;color:var(--accent)!important;font-family:'JetBrains Mono',monospace;font-size:.65rem!important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:all .3s!important}
+.ncta:hover{background:var(--accent)!important;color:var(--bg)!important}
+.ncta::after{display:none!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:310;padding:5px}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--accent);transition:all .3s}
+.hbg.o span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hbg.o span:nth-child(2){opacity:0}
+.hbg.o span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── MOBILE MENU ── */
+.mm{display:none;position:fixed;inset:0;z-index:290;background:rgba(2,6,8,.97);backdrop-filter:blur(30px);flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mm.o{opacity:1;pointer-events:all;display:flex}
+.mm a{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,6vw,2rem);font-weight:700;color:var(--text);text-decoration:none;letter-spacing:2px;transition:color .3s}
+.mm a:hover{color:var(--accent)}
+.mms{display:flex;gap:.8rem;margin-top:1rem}
+.mms a{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .3s}
+.mms a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── HERO ── */
+#hero{position:relative;height:100svh;min-height:600px;overflow:hidden;z-index:1}
+.spline-bg{position:absolute;inset:0;z-index:1}
+.spline-bg iframe{width:100%;height:100%;display:block;border:none}
+/* Gradient overlays to blend robot into page */
+.hero-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(2,6,8,.15) 0%,
+    rgba(2,6,8,.0) 30%,
+    rgba(2,6,8,.0) 60%,
+    rgba(2,6,8,.85) 90%,
+    rgba(2,6,8,1) 100%),
+  linear-gradient(to right, rgba(2,6,8,.75) 0%, rgba(2,6,8,.1) 45%, rgba(2,6,8,0) 100%)
+}
+.hero-content{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(1.5rem,8vw,8rem);pointer-events:none;padding-top:80px}
+.hero-content>*{pointer-events:auto}
+.h-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.28rem .8rem;border:1px solid rgba(0,255,204,.2);background:rgba(0,255,204,.05);font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:1.2rem;animation:fup .8s ease .1s both;width:fit-content}
+.h-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.h-name{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.4rem,6vw,5.5rem);line-height:.92;margin-bottom:1rem;animation:fup .8s ease .25s both}
+.h-name .solid{display:block;color:var(--text);text-shadow:0 0 40px rgba(0,255,204,.15)}
+.h-name .outline{display:block;color:transparent;-webkit-text-stroke:1.5px var(--accent);filter:drop-shadow(0 0 10px rgba(0,255,204,.3))}
+.h-sub{font-family:'JetBrains Mono',monospace;font-size:clamp(.65rem,1.3vw,.82rem);color:var(--muted);margin-bottom:1.8rem;line-height:1.9;animation:fup .8s ease .4s both;max-width:520px}
+.h-sub .hl{color:var(--accent)}.h-sub strong{color:var(--text)}
+.h-btns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fup .8s ease .55s both}
+
+/* ── PHOTO BADGE (hero corner) ── */
+.photo-badge{position:absolute;right:clamp(2rem,8vw,7rem);bottom:clamp(2rem,8vh,5rem);z-index:4;animation:fir .9s ease .6s both}
+.photo-wrap{width:clamp(120px,18vw,200px);height:clamp(150px,22vw,250px);position:relative}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));filter:grayscale(20%) contrast(1.05)}
+.photo-frame-outer{position:absolute;inset:-6px;border:1px solid rgba(0,255,204,.25);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));pointer-events:none}
+.photo-name{font-family:'Orbitron',monospace;font-size:.6rem;letter-spacing:.15em;color:var(--accent);text-align:center;margin-top:.7rem;font-weight:700}
+.photo-role{font-family:'JetBrains Mono',monospace;font-size:.52rem;color:var(--muted);text-align:center;margin-top:.2rem;letter-spacing:.08em}
+.p-corner{position:absolute;width:12px;height:12px}
+.p-tl{top:-1px;left:-1px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+.p-tr{top:-1px;right:-1px;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}
+.p-bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--accent);border-left:2px solid var(--accent)}
+.p-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
+.scan-hero{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;animation:scanH 3s linear infinite;top:0}
+@keyframes scanH{0%{top:0;opacity:0}8%{opacity:.5}92%{opacity:.5}100%{top:100%;opacity:0}}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fup .8s ease 1.2s both}
+.scroll-line{width:1px;height:45px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scflow 2s ease-in-out infinite}
+@keyframes scflow{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.7)}}
+.scroll-txt{font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--muted);letter-spacing:.25em;text-transform:uppercase}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.7rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:all .3s;letter-spacing:.05em;white-space:nowrap}
+.bf{background:var(--accent);color:var(--bg);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));font-weight:600}
+.bf:hover{background:var(--bg);color:var(--accent);outline:1px solid var(--accent);box-shadow:0 0 30px rgba(0,255,204,.25)}
+.bgo{background:transparent;color:var(--text);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.bgo:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── STATS ── */
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stc{padding:clamp(1.2rem,2.5vw,1.8rem);text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .3s}
+.stc:last-child{border-right:none}
+.stc:hover{background:rgba(0,255,204,.02)}
+.stc::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform .5s;transform-origin:left}
+.stc:hover::before{transform:scaleX(1)}
+.stn{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:900;color:var(--accent);display:block;line-height:1;text-shadow:0 0 20px rgba(0,255,204,.3)}
+.stl{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.35rem;display:block}
+
+/* ── SECTION WRAPPER ── */
+.sw{position:relative;z-index:1;padding:clamp(4rem,8vw,8rem) clamp(1.5rem,5vw,4rem);max-width:1300px;margin:0 auto}
+.sh{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.stag{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:.7rem}
+.stag::before{content:'//'}
+.stitle{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:900;line-height:1.05;letter-spacing:1px}
+.stitle .ol{color:transparent;-webkit-text-stroke:1px rgba(0,255,204,.3)}
+.hline{width:50px;height:1px;background:linear-gradient(90deg,var(--accent),transparent);margin:.9rem 0}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:350px 1fr;gap:clamp(2.5rem,5vw,5rem);align-items:start}
+.about-photo{position:relative;width:100%}
+.about-photo img{width:100%;display:block;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));filter:grayscale(15%) contrast(1.08)}
+.about-photo-fb{display:none;width:100%;aspect-ratio:.8;background:linear-gradient(135deg,rgba(0,50,80,.9),rgba(0,8,18,.98));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:4rem;font-weight:900;color:rgba(0,255,204,.1)}
+.about-frame{position:absolute;inset:-8px;border:1px solid rgba(0,255,204,.15);clip-path:polygon(0 0,calc(100% - 21px) 0,100% 21px,100% 100%,21px 100%,0 calc(100% - 21px));pointer-events:none}
+.afc{position:absolute;width:16px;height:16px}
+.afc-tl{top:-1px;left:-1px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+.afc-tr{top:-1px;right:-1px;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}
+.afc-bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--accent);border-left:2px solid var(--accent)}
+.afc-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
+.about-body p{font-size:clamp(.8rem,1.4vw,.9rem);color:var(--muted);line-height:2;margin-bottom:1rem}
+.about-body p strong{color:var(--text)}.about-body p .hl{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.57rem;padding:.28rem .65rem;border:1px solid var(--border);color:rgba(0,255,204,.7);background:rgba(0,255,204,.04);transition:all .2s;letter-spacing:.03em}
+.tag:hover{background:rgba(0,255,204,.1);border-color:var(--accent)}
+
+/* ── SKILLS ── */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.skcard{background:var(--card);border:1px solid var(--border);padding:clamp(1.2rem,2.5vw,1.8rem);position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .4s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.skcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform .4s}
+.skcard:hover{transform:translateY(-5px);border-color:var(--borderh);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 25px var(--glow)}
+.skcard:hover::before{transform:scaleX(1)}
+.ski{font-size:1.8rem;margin-bottom:.7rem;display:block}
+.skcard h3{font-family:'Orbitron',monospace;font-size:.82rem;font-weight:700;margin-bottom:.8rem;color:var(--text);letter-spacing:.5px}
+.pills{display:flex;flex-wrap:wrap;gap:.3rem}
+.pill{font-family:'JetBrains Mono',monospace;font-size:.55rem;padding:.2rem .5rem;background:rgba(0,255,204,.04);border:1px solid rgba(0,255,204,.1);color:var(--muted);transition:all .2s}
+.pill:hover{color:var(--accent);border-color:var(--accent);background:rgba(0,255,204,.08)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.pcard{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .4s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);position:relative}
+.pcard:hover{transform:translateY(-7px);border-color:var(--borderh);box-shadow:0 25px 60px rgba(0,0,0,.7),0 0 30px var(--glow)}
+.pimg{width:100%;height:170px;overflow:hidden;position:relative}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:grayscale(30%) brightness(.85)}
+.pcard:hover .pimg img{transform:scale(1.07);filter:grayscale(10%) brightness(.95)}
+.pimg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(4,13,20,.9) 100%)}
+.pbadge{position:absolute;top:.8rem;left:.8rem;font-family:'JetBrains Mono',monospace;font-size:.52rem;padding:.22rem .55rem;background:rgba(0,255,204,.12);border:1px solid rgba(0,255,204,.25);color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.pstatus{position:absolute;top:.8rem;right:.8rem;font-family:'JetBrains Mono',monospace;font-size:.5rem;padding:.2rem .5rem;border:1px solid;border-radius:0}
+.pstatus.done{border-color:rgba(0,255,204,.3);color:var(--accent);background:rgba(0,255,204,.07)}
+.pstatus.pend{border-color:rgba(255,165,0,.3);color:#ffa500;background:rgba(255,165,0,.07)}
+.pbody{padding:1.3rem}
+.pnum{font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:900;color:rgba(0,255,204,.05);position:absolute;bottom:.5rem;right:1rem;line-height:1;user-select:none}
+.pcat{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.pcard h3{font-family:'Orbitron',monospace;font-size:.88rem;font-weight:700;margin-bottom:.6rem;color:var(--text);letter-spacing:.3px;line-height:1.3}
+.pcard p{font-size:.77rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.pstk{display:flex;flex-wrap:wrap;gap:.3rem}
+.pstk span{font-family:'JetBrains Mono',monospace;font-size:.54rem;padding:.18rem .48rem;border:1px solid var(--border);color:var(--muted);background:rgba(0,0,0,.3)}
+
+/* ── INTERNSHIPS TIMELINE ── */
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),rgba(0,255,204,.1))}
+.tli{position:relative;padding:1.5rem 0 2.5rem 2rem;border-bottom:1px solid var(--border)}
+.tli:last-child{border-bottom:none;padding-bottom:0}
+.tli::before{content:'';position:absolute;left:-4px;top:1.6rem;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+.tli h3{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.3rem;letter-spacing:.5px}
+.tli .co{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);margin-bottom:.6rem}
+.tli p{font-size:.82rem;color:var(--muted);line-height:1.8}
+
+/* ── CERTS ── */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert{background:var(--card);border:1px solid var(--border);padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all .3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);position:relative;overflow:hidden}
+.cert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .3s;opacity:.12}
+.cert:hover{border-color:var(--borderh);transform:translateX(5px)}.cert:hover::before{width:3px}
+.cert-ico{width:36px;height:36px;min-width:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:border-color .3s}
+.cert:hover .cert-ico{border-color:var(--accent)}
+.cert-txt h4{font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;margin-bottom:.18rem;letter-spacing:.3px}
+.cert-txt p{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--muted)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.col2 h2{font-family:'Orbitron',monospace;font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;letter-spacing:1px}
+.col2 p{font-size:.82rem;color:var(--muted);line-height:1.9;margin-bottom:2rem}
+.ci-list{display:flex;flex-direction:column;gap:.65rem}
+.clink{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.85rem 1rem;border:1px solid transparent;transition:all .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.clink:hover{border-color:var(--border);color:var(--accent);background:rgba(0,255,204,.03);transform:translateX(5px)}
+.ci-ico{font-size:1rem;width:24px;text-align:center;flex-shrink:0}
+.cform{display:flex;flex-direction:column;gap:.9rem}
+.fgrp{display:flex;flex-direction:column;gap:.38rem}
+.fgrp label{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.fgrp input,.fgrp textarea{background:rgba(0,255,204,.02);border:1px solid var(--border);color:var(--text);padding:.82rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;outline:none;transition:border-color .3s;resize:none;border-radius:0;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.fgrp input:focus,.fgrp textarea:focus{border-color:var(--accent);background:rgba(0,255,204,.03)}
+.fgrp textarea{height:108px}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.8rem clamp(1.5rem,5vw,4rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;background:rgba(2,6,8,.6)}
+footer p{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+.fsoc{display:flex;gap:.6rem}
+.fsoc a{width:30px;height:30px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.65rem;transition:all .3s;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
+.fsoc a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── BLOBS ── */
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);opacity:.03}
+.b1{width:600px;height:600px;background:var(--accent);top:-100px;right:-200px;animation:ba 16s ease-in-out infinite}
+.b2{width:500px;height:500px;background:var(--accent2);bottom:0;left:-150px;animation:bb 20s ease-in-out infinite}
+.b3{width:350px;height:350px;background:var(--accent3);top:40%;right:10%;animation:ba 25s ease-in-out infinite reverse}
+@keyframes ba{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,60px)}}
+@keyframes bb{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-50px)}}
+
+/* ── DIVIDER ── */
+.div-line{position:relative;z-index:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(35px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+@keyframes fup{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fir{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── FEATURED PROJECT HIGHLIGHT ── */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem}
+.feat-card{background:linear-gradient(135deg,rgba(0,255,204,.06),rgba(0,136,255,.04));border:1px solid rgba(0,255,204,.18);padding:2rem;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));transition:all .4s}
+.feat-card:hover{border-color:rgba(0,255,204,.35);box-shadow:0 0 40px rgba(0,255,204,.08)}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.feat-label{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.4rem}
+.feat-label::before{content:'★';font-size:.6rem}
+.feat-card h3{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.7rem;letter-spacing:.3px}
+.feat-card p{font-size:.78rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem}
+.feat-stk{display:flex;flex-wrap:wrap;gap:.3rem}
+.feat-stk span{font-family:'JetBrains Mono',monospace;font-size:.54rem;padding:.2rem .5rem;border:1px solid rgba(0,255,204,.15);color:rgba(0,255,204,.6);background:rgba(0,255,204,.04)}
+
+/* ── GITHUB SECTION ── */
+.gh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.gh-card{background:var(--card);border:1px solid var(--border);padding:1.3rem;transition:all .3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.gh-card:hover{border-color:var(--borderh);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.gh-card h4{font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.gh-card h4::before{content:'◈';color:var(--accent);font-size:.7rem}
+.gh-card p{font-size:.72rem;color:var(--muted);line-height:1.7;margin-bottom:.8rem}
+.gh-meta{display:flex;gap:.8rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--muted)}
+.gh-meta span{display:flex;align-items:center;gap:.3rem}
+
+/* ── LOADER ── */
+.loader{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s ease}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{display:flex;flex-direction:column;align-items:center;gap:1.3rem}
+.loader-spin{animation:loadspin 4s linear infinite;transform-origin:50px 50px}
+@keyframes loadspin{to{transform:rotate(360deg)}}
+.loader-core{animation:pulse 1.4s ease-in-out infinite}
+.loader-nodes circle{animation:nodeflicker 2s ease-in-out infinite}
+.loader-nodes circle:nth-child(2){animation-delay:.2s}.loader-nodes circle:nth-child(3){animation-delay:.4s}
+.loader-nodes circle:nth-child(4){animation-delay:.6s}.loader-nodes circle:nth-child(5){animation-delay:.8s}
+.loader-nodes circle:nth-child(6){animation-delay:1s}
+@keyframes nodeflicker{0%,100%{opacity:.25}50%{opacity:1}}
+.loader-lines line{stroke:rgba(0,255,204,.18);stroke-width:.6;animation:linepulse 2s ease-in-out infinite}
+@keyframes linepulse{0%,100%{opacity:.2}50%{opacity:.7}}
+.loader-bar{width:190px;height:2px;background:rgba(0,255,204,.1);position:relative;overflow:hidden}
+.loader-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--accent);box-shadow:0 0 10px var(--accent);transition:width .25s linear}
+.loader-txt{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;min-height:1em}
+.loader-pct{font-family:'Orbitron',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.1em}
+
+/* ── AI JOURNEY FLOW ── */
+.journey-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .25rem;justify-content:center}
+.jnode{font-family:'JetBrains Mono',monospace;font-size:.66rem;padding:.55rem 1.05rem;border:1px solid var(--border);background:var(--card);color:var(--text);letter-spacing:.04em;white-space:nowrap;transition:all .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.jnode:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 20px var(--glow);transform:translateY(-3px)}
+.jnode.future{border-color:rgba(0,255,204,.4);color:var(--accent);background:rgba(0,255,204,.06)}
+.jarrow{color:var(--accent);opacity:.35;font-size:.8rem;padding:0 .1rem}
+
+/* ── SKILLS NEURAL CANVAS ── */
+.sk-wrap{position:relative}
+#skNet{position:absolute;inset:-1rem;z-index:0;pointer-events:none}
+.sk-grid{position:relative;z-index:1}
+
+/* ── FLOATING AI ASSISTANT (bottom-right) ── */
+.ai-fab{position:fixed;bottom:1.6rem;right:1.6rem;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(0,255,204,.95),rgba(0,136,255,.5) 75%);border:none;cursor:pointer;z-index:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(0,255,204,.4),0 10px 30px rgba(0,0,0,.55);transition:transform .3s ease}
+.ai-fab:hover{transform:scale(1.08)}
+.ai-fab-ring{position:absolute;inset:-6px;border:1px solid rgba(0,255,204,.3);border-radius:50%;animation:orbSpin 6s linear infinite;pointer-events:none}
+.ai-fab svg{width:24px;height:24px;position:relative;z-index:1;fill:var(--bg)}
+.ai-fab-dot{position:absolute;top:2px;right:2px;width:11px;height:11px;background:#00ff88;border-radius:50%;box-shadow:0 0 8px #00ff88;border:2px solid var(--bg);animation:pulse 1.6s infinite;z-index:2}
+.ai-fab.open .ico-chat{display:none}.ai-fab:not(.open) .ico-close{display:none}
+
+.ai-panel{position:fixed;bottom:5.8rem;right:1.6rem;width:min(350px,90vw);max-height:min(500px,72vh);background:var(--card);backdrop-filter:blur(24px);border:1px solid var(--border);z-index:590;display:flex;flex-direction:column;opacity:0;transform:translateY(24px) scale(.95);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.16,1,.3,1);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));box-shadow:0 25px 70px rgba(0,0,0,.65),0 0 40px rgba(0,255,204,.06)}
+.ai-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.ai-panel-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.ai-mini-orb{position:relative;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(0,255,204,.95),rgba(0,136,255,.45) 75%);box-shadow:0 0 15px rgba(0,255,204,.5);flex-shrink:0;animation:orbPulse 3s ease-in-out infinite}
+.ai-panel-title{font-family:'Orbitron',monospace;font-size:.72rem;color:var(--text);font-weight:700;letter-spacing:.3px}
+.ai-panel-status{font-family:'JetBrains Mono',monospace;font-size:.53rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.ai-panel-status::before{content:'●';margin-right:.3rem;animation:pulse 1.5s infinite}
+.ai-panel-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;line-height:1;padding:.2rem .3rem;transition:color .2s}
+.ai-panel-close:hover{color:var(--accent)}
+.ai-panel-body{padding:1rem 1.1rem;display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0}
+.ai-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;margin-bottom:.8rem;padding-right:.3rem;min-height:120px}
+.ai-log::-webkit-scrollbar{width:4px}.ai-log::-webkit-scrollbar-thumb{background:rgba(0,255,204,.2)}
+.ai-msg{font-family:'JetBrains Mono',monospace;font-size:.71rem;line-height:1.7;padding:.6rem .85rem;max-width:88%;animation:fup .4s ease both;flex-shrink:0}
+.ai-msg.bot{background:rgba(0,255,204,.05);border:1px solid var(--border);color:var(--text);align-self:flex-start;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))}
+.ai-msg.user{background:rgba(0,136,255,.08);border:1px solid rgba(0,136,255,.2);color:var(--text);align-self:flex-end;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.ai-suggest{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;flex-shrink:0}
+.ai-chip{font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.35rem .6rem;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .3s}
+.ai-chip:hover{border-color:var(--accent);color:var(--accent)}
+.ai-input-row{display:flex;gap:.5rem;flex-shrink:0}
+.ai-input-row input{flex:1;min-width:0;background:rgba(0,255,204,.02);border:1px solid var(--border);color:var(--text);padding:.65rem .85rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;outline:none;transition:border-color .3s}
+.ai-input-row input:focus{border-color:var(--accent)}
+.ai-input-row .btn{padding:.65rem 1rem;font-size:.65rem}
+@keyframes orbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+
+/* ── RESEARCH ── */
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+
+/* ── HACKATHONS (template) ── */
+.hack-card{background:linear-gradient(135deg,rgba(0,255,204,.05),rgba(0,136,255,.03));border:1px dashed rgba(0,255,204,.22);padding:2rem;position:relative;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));text-align:center}
+.hack-trophy{font-size:2.2rem;margin-bottom:1rem;filter:drop-shadow(0 0 12px rgba(255,215,0,.4))}
+.hack-card h3{font-family:'Orbitron',monospace;font-size:1rem;color:var(--text);margin-bottom:.6rem}
+.hack-card p{font-size:.78rem;color:var(--muted);line-height:1.85;max-width:480px;margin:0 auto 1rem}
+.hack-note{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+
+/* ── TECH GALAXY ── */
+.tech-galaxy{position:relative;width:min(560px,90vw);height:min(560px,90vw);margin:1.5rem auto 0}
+.tg-ring{position:absolute;inset:0;border:1px dashed rgba(0,255,204,.14);border-radius:50%;animation:tgspin 60s linear infinite}
+.tg-ring.tg-ring2{inset:55px;border-color:rgba(0,136,255,.14);animation-duration:80s;animation-direction:reverse}
+@keyframes tgspin{to{transform:rotate(360deg)}}
+.tg-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,204,.14),rgba(2,10,14,.95) 70%);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Orbitron',monospace;font-weight:900;font-size:.78rem;letter-spacing:1px;color:var(--accent);box-shadow:0 0 50px var(--glow);z-index:3;line-height:1.3}
+.tg-item{position:absolute;top:50%;left:50%;width:0;height:0}
+.tg-item-in{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.4rem .65rem;background:var(--card);border:1px solid var(--border);color:var(--text);white-space:nowrap;animation:tgfloat 4s ease-in-out infinite;transition:all .3s;z-index:2}
+.tg-item-in:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 15px var(--glow);z-index:4}
+@keyframes tgfloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+
+/* ── PIPELINE / ROADMAP FLOW ── */
+.pipeline-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;justify-content:center}
+.pl-step{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:90px}
+.pl-num{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.7rem;color:var(--accent);background:var(--card);transition:all .3s}
+.pl-step:hover .pl-num{border-color:var(--accent);box-shadow:0 0 15px var(--glow)}
+.pl-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);text-align:center;letter-spacing:.03em}
+.pl-step.active .pl-num{border-color:var(--accent);color:var(--bg);background:var(--accent);box-shadow:0 0 20px var(--accent);animation:pulse 1.8s infinite}
+.pl-step.active .pl-label{color:var(--accent)}
+
+/* ── TESTIMONIALS (template) ── */
+.testi-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.testi-card{background:var(--card);border:1px solid var(--border);padding:1.6rem;position:relative;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);transition:all .3s}
+.testi-card:hover{border-color:var(--borderh);transform:translateY(-4px)}
+.testi-quote{font-size:.6rem;color:rgba(0,255,204,.55);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;font-family:'JetBrains Mono',monospace}
+.testi-card p{font-size:.8rem;color:var(--muted);line-height:1.85;margin-bottom:1.1rem;font-style:italic}
+.testi-who{display:flex;align-items:center;gap:.7rem}
+.testi-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,rgba(0,255,204,.25),rgba(0,136,255,.15));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.65rem;color:var(--accent);font-weight:700}
+.testi-name{font-family:'Orbitron',monospace;font-size:.7rem;color:var(--text);font-weight:700}
+.testi-role{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1040px){.about-grid{grid-template-columns:280px 1fr}.feat-grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{max-width:280px;margin:0 auto}
+  .contact-grid{grid-template-columns:1fr}
+  .nl,.nso{display:none}.hbg{display:flex}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .stc:nth-child(2){border-right:none}
+  .stats .stc:nth-child(3){border-top:1px solid var(--border)}
+  .stats .stc:nth-child(4){border-top:1px solid var(--border);border-right:none}
+  .photo-badge{display:none}
+  .hero-content{padding-right:clamp(1.5rem,5vw,3rem)}
+  .ai-panel{right:.9rem;bottom:5.4rem;width:min(320px,92vw)}
+  .ai-fab{right:1rem;bottom:1.2rem}
+}
+@media(max-width:580px){
+  .h-name{font-size:clamp(2rem,9vw,2.8rem)}
+  .proj-grid{grid-template-columns:1fr}
+  .h-btns{flex-direction:column;align-items:flex-start}
+  .btn{width:auto}
+  footer{flex-direction:column;align-items:flex-start}
+  .feat-grid{grid-template-columns:1fr}
+  .tech-galaxy{transform:scale(.85)}
+  .jnode{font-size:.6rem;padding:.45rem .8rem}
+  .pl-step{min-width:72px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ PREMIUM LOADER ═══════════════ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <svg viewBox="0 0 100 100" width="86" height="86">
+      <g class="loader-lines">
+        <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="86" y2="30"/>
+        <line x1="50" y1="50" x2="86" y2="70"/><line x1="50" y1="50" x2="50" y2="90"/>
+        <line x1="50" y1="50" x2="14" y2="70"/><line x1="50" y1="50" x2="14" y2="30"/>
+      </g>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(0,255,204,.12)" stroke-width="1"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(0,255,204,.3)" stroke-width="1" stroke-dasharray="4 4" class="loader-spin"/>
+      <circle cx="50" cy="50" r="6" fill="#00ffcc" class="loader-core"/>
+      <g class="loader-nodes">
+        <circle cx="50" cy="10" r="2.4" fill="#00ffcc"/><circle cx="86" cy="30" r="2.4" fill="#0088ff"/>
+        <circle cx="86" cy="70" r="2.4" fill="#00ffcc"/><circle cx="50" cy="90" r="2.4" fill="#0088ff"/>
+        <circle cx="14" cy="70" r="2.4" fill="#00ffcc"/><circle cx="14" cy="30" r="2.4" fill="#0088ff"/>
+      </g>
+    </svg>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <p class="loader-txt" id="loaderTxt">Initializing Intelligence...</p>
+    <span class="loader-pct" id="loaderPct">0%</span>
+  </div>
+</div>
+
+<canvas id="bgc"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="xc" id="xc"></div>
+<div class="xcr" id="xcr"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="nav">
+  <a href="#" class="logo">M_ALI</a>
+  <div class="nl">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#internships">Experience</a>
+    <a href="#contact" class="ncta">Contact</a>
+  </div>
+  <div class="nso">
+    <a href="https://github.com/Muhammad-Ali5" target="_blank" title="GitHub">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/muhammad-ali-25a188290/" target="_blank" title="LinkedIn">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/></svg>
+    </a>
+  </div>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mm" id="mm">
+  <a href="#about" class="ml">About</a>
+  <a href="#journey" class="ml">Journey</a>
+  <a href="#skills" class="ml">Skills</a>
+  <a href="#projects" class="ml">Projects</a>
+  <a href="#roadmap" class="ml">Roadmap</a>
+  <a href="#internships" class="ml">Experience</a>
+  <a href="#certs" class="ml">Certs</a>
+  <a href="#contact" class="ml">Contact</a>
+  <div class="mms">
+    <a href="https://github.com/Muhammad-Ali5" target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></a>
+    <a href="https://www.linkedin.com/in/muhammad-ali-25a188290/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/></svg></a>
+    <a href="mailto:maliuetm507@gmail.com">✉</a>
+  </div>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <!-- SPLINE ROBOT FILLS ENTIRE HERO BACKGROUND -->
+  <div class="spline-bg">
+    <iframe src="https://my.spline.design/nexbotrobotcharacterconcept-aiaWKjlwdA4l61ORuI2eVM8q/" frameborder="0" width="100%" height="100%" loading="eager" title="3D AI Robot"></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <!-- HERO TEXT (left side) -->
+  <div class="hero-content">
+    <div class="h-badge">AI Engineer &amp; ML Practitioner</div>
+    <h1 class="h-name">
+      <span class="solid">Muhammad</span>
+      <span class="outline">Ali</span>
+    </h1>
+    <p class="h-sub">
+      <strong>Generative AI · Agentic AI · NLP · Deep Learning</strong><br>
+      <span class="hl">LangChain · LangGraph · CrewAI · RAG · TensorFlow</span><br>
+      BSc Computer Science @ UET Mardan, Pakistan
+    </p>
+    <div class="h-btns">
+      <a href="#projects" class="btn bf">View Projects →</a>
+      <a href="https://github.com/Muhammad-Ali5" target="_blank" class="btn bgo">GitHub ↗</a>
+      <a href="#contact" class="btn bgo">Hire Me</a>
+    </div>
+  </div>
+
+  <!-- PHOTO BADGE (bottom right) -->
+  <div class="photo-badge">
+    <div class="photo-wrap" id="photoWrap">
+      <img id="heroPhoto" src="ali1.png" alt="Muhammad Ali"
+        onerror="this.style.display='none';document.getElementById('photoFb').style.display='flex'">
+      <div id="photoFb" class="about-photo-fb" style="display:none;position:absolute;inset:0">MA</div>
+      <div class="scan-hero"></div>
+      <div class="p-corner p-tl"></div><div class="p-corner p-tr"></div>
+      <div class="p-corner p-bl"></div><div class="p-corner p-br"></div>
+    </div>
+    <div class="photo-frame-outer"></div>
+    <p class="photo-name">Muhammad Ali</p>
+    <p class="photo-role">AI Engineer · Peshawar, PK</p>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<div class="stats rv">
+  <div class="stc"><span class="stn" data-count="13">0</span><span class="stl">Projects Built</span></div>
+  <div class="stc"><span class="stn" data-count="3">0</span><span class="stl">Internships</span></div>
+  <div class="stc"><span class="stn" data-count="6">0</span><span class="stl">Certifications</span></div>
+  <div class="stc"><span class="stn" data-count="20">0</span><span class="stl">Technologies</span></div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="sw" id="about">
+  <div class="sh rv"><span class="stag">About Me</span><h2 class="stitle">Building the Future<br><span class="ol">with Artificial Intelligence</span></h2><div class="hline"></div></div>
+  <div class="about-grid">
+    <div class="about-photo rv" id="aboutPhotoWrap">
+      <img id="aboutPhoto" src="ALI.jpg" alt="Muhammad Ali"
+        onerror="this.style.display='none';document.getElementById('aboutPhotoFb').style.display='flex'">
+      <div id="aboutPhotoFb" class="about-photo-fb" style="display:none">MA</div>
+      <div class="about-frame"></div>
+      <div class="afc afc-tl"></div><div class="afc afc-tr"></div>
+      <div class="afc afc-bl"></div><div class="afc afc-br"></div>
+    </div>
+    <div class="about-body rv d2">
+      <p>I'm <strong>Muhammad Ali</strong>, a passionate <span class="hl">AI Engineer</span> and Computer Science student (6th semester) at the <strong>University of Engineering and Technology, Mardan</strong> (2023–2027).</p>
+      <p>I specialize in building real-world AI-powered systems from <strong>intelligent chatbots and RAG pipelines</strong> to <strong>multi-agent AI systems</strong> using LangGraph and CrewAI. My work spans Machine Learning, Deep Learning, NLP, and Generative AI.</p>
+      <p>I've completed internships at <span class="hl">CodeAlpha, Uneeq Intern, and Elevvo</span>, building production-ready AI applications. My goal is to contribute to <strong>next-generation AI technologies</strong> at top tech companies and research labs worldwide.</p>
+      <p>Based in <strong>Peshawar, Khyber Pakhtunkhwa, Pakistan</strong>  open to remote and global opportunities.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
+        <span class="tag">CrewAI</span><span class="tag">RAG</span><span class="tag">TensorFlow</span>
+        <span class="tag">Keras</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
+        <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">MLflow</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ AI JOURNEY TIMELINE ═══════════════ -->
+<div class="sw" id="journey">
+  <div class="sh rv"><span class="stag">The Path</span><h2 class="stitle">My AI <span class="ol">Journey</span></h2><div class="hline"></div></div>
+  <div class="journey-flow rv">
+    <div class="jnode">Python</div><span class="jarrow">→</span>
+    <div class="jnode">Data Science</div><span class="jarrow">→</span>
+    <div class="jnode">Machine Learning</div><span class="jarrow">→</span>
+    <div class="jnode">Deep Learning</div><span class="jarrow">→</span>
+    <div class="jnode">Computer Vision</div><span class="jarrow">→</span>
+    <div class="jnode">NLP</div><span class="jarrow">→</span>
+    <div class="jnode">Generative AI</div><span class="jarrow">→</span>
+    <div class="jnode">LLMs</div><span class="jarrow">→</span>
+    <div class="jnode">RAG</div><span class="jarrow">→</span>
+    <div class="jnode">LangChain</div><span class="jarrow">→</span>
+    <div class="jnode">LangGraph</div><span class="jarrow">→</span>
+    <div class="jnode">Agentic AI</div><span class="jarrow">→</span>
+    <div class="jnode">MLOps</div><span class="jarrow">→</span>
+    <div class="jnode">Deployment</div><span class="jarrow">→</span>
+    <div class="jnode">Internships</div><span class="jarrow">→</span>
+    <div class="jnode future">Future AI Engineer</div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<div class="sw sk-wrap" id="skills">
+  <div class="sh rv"><span class="stag">Expertise</span><h2 class="stitle">Technical <span class="ol">Skills</span></h2><div class="hline"></div></div>
+  <canvas id="skNet"></canvas>
+  <div class="sk-grid">
+    <div class="skcard rv"><span class="ski">🐍</span><h3>Programming</h3><div class="pills"><span class="pill">Python</span></div></div>
+    <div class="skcard rv d1"><span class="ski">📊</span><h3>Data Science</h3><div class="pills"><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Matplotlib</span><span class="pill">Seaborn</span><span class="pill">SciPy</span></div></div>
+    <div class="skcard rv d2"><span class="ski">🤖</span><h3>Machine Learning</h3><div class="pills"><span class="pill">Scikit-learn</span><span class="pill">Regression</span><span class="pill">Classification</span><span class="pill">Clustering</span></div></div>
+    <div class="skcard rv d3"><span class="ski">🧠</span><h3>Deep Learning</h3><div class="pills"><span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">CNN</span><span class="pill">RNN</span><span class="pill">LSTM</span><span class="pill">Transfer Learning</span><span class="pill">Transformers</span></div></div>
+    <div class="skcard rv"><span class="ski">💬</span><h3>NLP</h3><div class="pills"><span class="pill">Text Processing</span><span class="pill">Tokenization</span><span class="pill">Sentiment Analysis</span><span class="pill">Sequence Modeling</span></div></div>
+    <div class="skcard rv d1"><span class="ski">✨</span><h3>Generative AI</h3><div class="pills"><span class="pill">LangChain</span><span class="pill">RAG</span><span class="pill">Prompt Engineering</span></div></div>
+    <div class="skcard rv d2"><span class="ski">🕸️</span><h3>Agentic AI</h3><div class="pills"><span class="pill">LangGraph</span><span class="pill">CrewAI</span><span class="pill">Google ADK</span></div></div>
+    <div class="skcard rv d3"><span class="ski">⚙️</span><h3>MLOps</h3><div class="pills"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">MLflow</span><span class="pill">DVC</span><span class="pill">DagsHub</span></div></div>
+    <div class="skcard rv"><span class="ski">🚀</span><h3>Dev &amp; Deployment</h3><div class="pills"><span class="pill">FastAPI</span><span class="pill">Streamlit</span><span class="pill">Docker</span><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">WordPress</span></div></div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ FEATURED PROJECTS ═══════════════ -->
+<!-- ═══════════════ PROFESSIONAL PROJECTS (REALISTIC IMAGES) ═══════════════ -->
+<div class="ps-wrapper">
+  <div class="ps-header">
+    <span class="ps-tag">Portfolio</span>
+    <h2 class="ps-title">Featured <span class="ps-grad">Projects</span></h2>
+    <div class="ps-line"></div>
+  </div>
+
+  <div class="ps-feat">
+    <div class="ps-fcard">
+      <div class="ps-ficon">⚡</div>
+      <div class="ps-flabel">RAG · NLP</div>
+      <h3>AI Document Q&A System</h3>
+      <p>Enterprise RAG with LangChain, FAISS & Groq for intelligent document interaction.</p>
+      <div class="ps-fstk"><span>LangChain</span><span>FAISS</span><span>Groq</span><span>Streamlit</span></div>
+    </div>
+    <div class="ps-fcard">
+      <div class="ps-ficon">🌊</div>
+      <div class="ps-flabel">Disaster AI · CV</div>
+      <h3>Flood & Earthquake Detection</h3>
+      <p>Real-time disaster intelligence for early warning and community protection.</p>
+      <div class="ps-fstk"><span>TensorFlow</span><span>OpenCV</span><span>FastAPI</span><span>IoT</span></div>
+    </div>
+    <div class="ps-fcard">
+      <div class="ps-ficon">🌍</div>
+      <div class="ps-flabel">Environmental AI</div>
+      <h3>AI Air Quality Prediction</h3>
+      <p>Smart monitoring with AQI prediction, visualization and real-time alerts.</p>
+      <div class="ps-fstk"><span>XGBoost</span><span>FastAPI</span><span>React</span><span>Docker</span></div>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <!-- 1: Fraud Detection -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=80&auto=format&fit=crop" alt="Financial Data Analytics" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">ML</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">01</span>
+        <span class="ps-cat">Machine Learning</span>
+        <h3>Fraud Detection System</h3>
+        <p>High-precision fraud detection using ensemble methods on financial data.</p>
+        <div class="ps-stk"><span>XGBoost</span><span>Pandas</span><span>Streamlit</span></div>
+      </div>
+    </div>
+
+    <!-- 2: Fake News Detection -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&q=80&auto=format&fit=crop" alt="News Headlines" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">NLP</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">02</span>
+        <span class="ps-cat">NLP · Classification</span>
+        <h3>Fake News Detection</h3>
+        <p>Deep learning classifier using TF-IDF and embeddings for news verification.</p>
+        <div class="ps-stk"><span>TensorFlow</span><span>LSTM</span><span>Scikit-learn</span></div>
+      </div>
+    </div>
+
+    <!-- 3: Twitter Sentiment -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=600&q=80&auto=format&fit=crop" alt="Social Media Analytics" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">NLP</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">03</span>
+        <span class="ps-cat">Sentiment Analysis</span>
+        <h3>Twitter Sentiment Analysis</h3>
+        <p>Real-time sentiment classifier using BERT and transformers at scale.</p>
+        <div class="ps-stk"><span>BERT</span><span>Transformers</span><span>Python</span></div>
+      </div>
+    </div>
+
+    <!-- 4: Emotion Detection -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=600&q=80&auto=format&fit=crop" alt="Facial Expression Recognition" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">CV+NLP</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">04</span>
+        <span class="ps-cat">Computer Vision</span>
+        <h3>Emotion Detection System</h3>
+        <p>Multi-modal emotion recognition using CNN + NLP pipeline.</p>
+        <div class="ps-stk"><span>CNN</span><span>OpenCV</span><span>TensorFlow</span></div>
+      </div>
+    </div>
+
+    <!-- 5: Brain Tumor -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80&auto=format&fit=crop" alt="Medical MRI Scan" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Medical AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">05</span>
+        <span class="ps-cat">Medical Imaging</span>
+        <h3>Brain Tumor Detection</h3>
+        <p>CNN-based MRI classifier for high-accuracy tumor detection.</p>
+        <div class="ps-stk"><span>CNN</span><span>Keras</span><span>OpenCV</span></div>
+      </div>
+    </div>
+
+    <!-- 6: AI Therapist -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80&auto=format&fit=crop" alt="AI Healthcare Assistant" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Gen AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">06</span>
+        <span class="ps-cat">Healthcare AI</span>
+        <h3>AI Medical Therapist</h3>
+        <p>Empathetic AI therapist with contextual conversation memory.</p>
+        <div class="ps-stk"><span>LangChain</span><span>Groq</span><span>RAG</span></div>
+      </div>
+    </div>
+
+    <!-- 7: AI Agent -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80&auto=format&fit=crop" alt="AI Agent System" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Agentic AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">07</span>
+        <span class="ps-cat">Multi-Agent Systems</span>
+        <h3>AI Agent Orchestration</h3>
+        <p>Multi-agent system with LangGraph and CrewAI for complex tasks.</p>
+        <div class="ps-stk"><span>LangGraph</span><span>CrewAI</span><span>Python</span></div>
+      </div>
+    </div>
+
+    <!-- 8: Face Recognition -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1555532538-dcdbd01d373d?w=600&q=80&auto=format&fit=crop" alt="Face Recognition Technology" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">CV</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">08</span>
+        <span class="ps-cat">Biometrics</span>
+        <h3>Face Recognition (MTCNN)</h3>
+        <p>Real-time face detection using MTCNN and deep feature embeddings.</p>
+        <div class="ps-stk"><span>MTCNN</span><span>TensorFlow</span><span>OpenCV</span></div>
+      </div>
+    </div>
+
+    <!-- 9: Travel Agent -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80&auto=format&fit=crop" alt="AI Travel Planning" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Agentic AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">09</span>
+        <span class="ps-cat">Travel AI</span>
+        <h3>AI Travel Agent</h3>
+        <p>Autonomous travel planning with CrewAI and Google ADK.</p>
+        <div class="ps-stk"><span>CrewAI</span><span>Google ADK</span><span>LangChain</span></div>
+      </div>
+    </div>
+
+    <!-- 10: Story Generator -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&q=80&auto=format&fit=crop" alt="AI Art & Story Generation" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Gen AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">10</span>
+        <span class="ps-cat">Multimodal AI</span>
+        <h3>Text → Image → Story</h3>
+        <p>Multimodal pipeline generating images and narrative stories.</p>
+        <div class="ps-stk"><span>Stable Diffusion</span><span>LangChain</span><span>Groq</span></div>
+      </div>
+    </div>
+
+    <!-- 11: PPT Generator -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format&fit=crop" alt="AI Presentation Generation" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Gen AI</span>
+        <span class="ps-status ps-done">✓ Done</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">11</span>
+        <span class="ps-cat">Productivity AI</span>
+        <h3>AI PPT Generator</h3>
+        <p>Automated presentation creation using LLM content structuring.</p>
+        <div class="ps-stk"><span>LangChain</span><span>python-pptx</span><span>Groq</span></div>
+      </div>
+    </div>
+
+    <!-- 12: NexBuddy -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=600&q=80&auto=format&fit=crop" alt="SaaS Development" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Full Stack</span>
+        <span class="ps-status ps-pend">⏳ Pending</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">12</span>
+        <span class="ps-cat">SaaS Builder</span>
+        <h3>NexBuddy (Lovable Clone)</h3>
+        <p>Full-stack AI-powered SaaS with natural language to app generation.</p>
+        <div class="ps-stk"><span>React</span><span>Node.js</span><span>LangChain</span></div>
+      </div>
+    </div>
+
+    <!-- 13: AI Researcher -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" alt="AI Research Assistant" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Agentic AI</span>
+        <span class="ps-status ps-pend">⏳ Pending</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">13</span>
+        <span class="ps-cat">Research AI</span>
+        <h3>AI Researcher Agent</h3>
+        <p>Autonomous research with multi-step reasoning and synthesis.</p>
+        <div class="ps-stk"><span>LangGraph</span><span>CrewAI</span><span>RAG</span></div>
+      </div>
+    </div>
+
+    <!-- 14: Disaster Detection -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1527489377706-5bf97e608852?w=600&q=80&auto=format&fit=crop" alt="Disaster Early Warning System" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">AI for Good</span>
+        <span class="ps-status ps-done">🏆 Winner</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">14</span>
+        <span class="ps-cat">Disaster Intelligence</span>
+        <h3>Flood & Earthquake Detection</h3>
+        <p>Real-time disaster early warning system for community protection.</p>
+        <div class="ps-stk"><span>TensorFlow</span><span>OpenCV</span><span>FastAPI</span></div>
+      </div>
+    </div>
+
+    <!-- 15: Air Quality -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=600&q=80&auto=format&fit=crop" alt="Environmental Monitoring" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Hackathon</span>
+        <span class="ps-status ps-done">🏆 Winner</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">15</span>
+        <span class="ps-cat">Environmental AI</span>
+        <h3>AI Air Quality Prediction</h3>
+        <p>Smart monitoring with AQI prediction and real-time alerts.</p>
+        <div class="ps-stk"><span>XGBoost</span><span>LightGBM</span><span>FastAPI</span></div>
+      </div>
+    </div>
+
+    <!-- 16: Slack AI Agent -->
+    <div class="ps-card">
+      <div class="ps-img">
+        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=80&auto=format&fit=crop" alt="Slack AI Assistant" loading="lazy">
+        <div class="ps-img-overlay"></div>
+        <span class="ps-badge">Agentic AI</span>
+        <span class="ps-status ps-pend">⚡ In Progress</span>
+      </div>
+      <div class="ps-body">
+        <span class="ps-num">16</span>
+        <span class="ps-cat">Slack AI · MCP</span>
+        <h3>Slack AI Agent for Social Impact</h3>
+        <p>Multi-agent Slack assistant with LangGraph and MCP servers.</p>
+        <div class="ps-stk"><span>LangGraph</span><span>MCP</span><span>FastAPI</span><span>Docker</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ps-wrapper{max-width:1300px;margin:0 auto;padding:2rem 1.5rem;background:rgba(10,16,28,0.4);backdrop-filter:blur(4px);border-radius:2rem;border:1px solid rgba(100,180,255,0.06)}
+  .ps-header{text-align:center;margin-bottom:3rem}
+  .ps-tag{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:#7aa9ff;background:rgba(60,130,255,0.1);padding:.3rem 1.2rem;border-radius:40px;border:1px solid rgba(80,160,255,0.15);display:inline-block}
+  .ps-title{font-size:2.8rem;font-weight:700;color:#f0f7ff;margin:.5rem 0}
+  .ps-grad{background:linear-gradient(135deg,#7cb9ff,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ps-line{width:80px;height:3px;margin:.5rem auto 0;background:linear-gradient(90deg,transparent,#6aafff,#a78bfa,transparent);border-radius:10px}
+  
+  .ps-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem}
+  .ps-fcard{background:rgba(18,28,50,0.6);padding:1.8rem;border-radius:1.2rem;border:1px solid rgba(100,180,255,0.08);transition:.3s}
+  .ps-fcard:hover{background:rgba(25,40,70,0.7);border-color:rgba(100,180,255,0.2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+  .ps-ficon{font-size:2.2rem;margin-bottom:.5rem}
+  .ps-flabel{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#7aa9ff;opacity:.7;margin-bottom:.5rem}
+  .ps-fcard h3{color:#f0f7ff;font-size:1.1rem;margin:.3rem 0 .6rem}
+  .ps-fcard p{color:#b0c8e8;font-size:.85rem;line-height:1.6;margin-bottom:1rem}
+  .ps-fstk{display:flex;flex-wrap:wrap;gap:.4rem}
+  .ps-fstk span{background:rgba(60,130,255,0.08);border:1px solid rgba(60,130,255,0.08);padding:.15rem .8rem;border-radius:30px;font-size:.7rem;color:#b0c8e8;font-weight:500}
+  
+  .ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.8rem}
+  .ps-card{background:rgba(14,22,40,0.7);border-radius:1.2rem;overflow:hidden;border:1px solid rgba(100,180,255,0.06);transition:.35s}
+  .ps-card:hover{border-color:rgba(100,180,255,0.15);transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.4)}
+  
+  .ps-img{position:relative;height:180px;overflow:hidden;background:#0a101c}
+  .ps-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .ps-card:hover .ps-img img{transform:scale(1.05)}
+  .ps-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,16,28,0.8))}
+  .ps-badge{position:absolute;top:.8rem;left:.8rem;background:rgba(10,16,28,0.85);backdrop-filter:blur(8px);padding:.15rem .8rem;border-radius:30px;font-size:.6rem;font-weight:600;color:#7aa9ff;border:1px solid rgba(100,180,255,0.1);z-index:2}
+  .ps-status{position:absolute;top:.8rem;right:.8rem;padding:.15rem .8rem;border-radius:30px;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px;z-index:2}
+  .ps-done{background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(34,197,94,0.2)}
+  .ps-pend{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.15)}
+  
+  .ps-body{padding:1.2rem 1.5rem 1.5rem}
+  .ps-num{display:inline-block;font-size:1.8rem;font-weight:800;color:rgba(120,180,255,0.06);letter-spacing:-2px;line-height:1;margin-bottom:-.3rem}
+  .ps-cat{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;color:#7aa9ff;opacity:.6;margin:-.2rem 0 .3rem}
+  .ps-body h3{color:#f0f7ff;font-size:1rem;margin:.2rem 0 .5rem;line-height:1.4}
+  .ps-body p{color:#b0c8e8;font-size:.8rem;line-height:1.6;opacity:.8;margin-bottom:.8rem}
+  .ps-stk{display:flex;flex-wrap:wrap;gap:.3rem}
+  .ps-stk span{background:rgba(60,130,255,0.05);border:1px solid rgba(60,130,255,0.06);padding:.1rem .6rem;border-radius:30px;font-size:.6rem;color:#b0c8e8;font-weight:500}
+  
+  @media (max-width:768px){.ps-wrapper{padding:1.5rem 1rem}.ps-title{font-size:2rem}.ps-feat{grid-template-columns:1fr}.ps-grid{grid-template-columns:1fr}.ps-img{height:160px}}
+</style>
+
+<!-- ═══════════════ RESEARCH INTERESTS ═══════════════ -->
+<div class="sw" id="research">
+  <div class="sh rv"><span class="stag">Looking Ahead</span><h2 class="stitle">Research <span class="ol">Interests</span></h2><div class="hline"></div></div>
+  <div class="research-grid">
+    <div class="cert rv"><div class="cert-ico">⚖️</div><div class="cert-txt"><h4>AI Ethics &amp; Responsible AI</h4><p>Fairness, transparency &amp; safety in AI systems</p></div></div>
+    <div class="cert rv d1"><div class="cert-ico">🧬</div><div class="cert-txt"><h4>Large Language Models</h4><p>Architecture, fine-tuning &amp; reasoning</p></div></div>
+    <div class="cert rv d2"><div class="cert-ico">🕸️</div><div class="cert-txt"><h4>Agentic AI Systems</h4><p>Multi-agent orchestration &amp; autonomy</p></div></div>
+    <div class="cert rv d3"><div class="cert-ico">🩺</div><div class="cert-txt"><h4>Healthcare AI</h4><p>Diagnostic models &amp; medical imaging</p></div></div>
+    <div class="cert rv d4"><div class="cert-ico">👁️</div><div class="cert-txt"><h4>Computer Vision</h4><p>Detection, recognition &amp; segmentation</p></div></div>
+    <div class="cert rv"><div class="cert-ico">🔍</div><div class="cert-txt"><h4>Retrieval-Augmented Generation</h4><p>Grounding LLMs in real knowledge</p></div></div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ HACKATHONS ═══════════════ -->
+<div class="sw" id="hackathons">
+  <div class="sh rv">
+    <span class="stag">Achievements</span>
+    <h2 class="stitle">Hackathons &amp; <span class="ol">Competitions</span></h2>
+    <div class="hline"></div>
+  </div>
+
+  <div class="hack-card rv">
+    <div class="hack-trophy">🏆</div>
+
+    <h3>2× Hackathon Winner</h3>
+
+    <p>
+      Muhammad has successfully won <strong>two hackathons</strong>, developing
+      innovative AI-powered solutions that addressed real-world challenges.
+      Working under tight deadlines, he collaborated with multidisciplinary
+      teams to design, build, and present production-ready applications using
+      modern AI technologies, Machine Learning, Large Language Models (LLMs),
+      and full-stack development.
+    </p>
+
+    <div class="hack-tech">
+      <span>🤖 Artificial Intelligence</span>
+      <span>🧠 Machine Learning</span>
+      <span>⚡ Generative AI</span>
+      <span>🔗 LangGraph</span>
+      <span>🚀 FastAPI</span>
+      <span>⚛ React</span>
+      <span>🐳 Docker</span>
+      <span>☁ Cloud Deployment</span>
+    </div>
+
+    <span class="hack-note">
+      🏅 Winner • AI Innovation • Team Collaboration • Rapid Prototyping
+    </span>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ INTERNSHIPS ═══════════════ -->
+<div class="sw" id="internships">
+  <div class="sh rv"><span class="stag">Experience</span><h2 class="stitle">Internships &amp; <span class="ol">Training</span></h2><div class="hline"></div></div>
+  <div class="tl">
+    <div class="tli rv">
+      <div class="tl-date">2024</div>
+      <h3>AI Engineering Intern</h3>
+      <div class="co">CodeAlpha</div>
+      <p>Built ML and Deep Learning projects including classification models and NLP systems. Worked on real-world datasets to develop production-ready AI applications.</p>
+    </div>
+    <div class="tli rv d1">
+      <div class="tl-date">2024</div>
+      <h3>AI/ML Intern</h3>
+      <div class="co">Uneeq Intern</div>
+      <p>Developed AI-powered chatbots and RAG-based document Q&amp;A systems. Gained hands-on experience with LangChain, FAISS, and Groq API.</p>
+    </div>
+    <div class="tli rv d2">
+      <div class="tl-date">2024–2025</div>
+      <h3>Generative AI Intern</h3>
+      <div class="co">Elevvo</div>
+      <p>Focused on Generative AI and Agentic AI development. Built multi-agent systems using LangGraph and CrewAI, and worked on deploying AI solutions with FastAPI and Docker.</p>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ CERTS ═══════════════ -->
+<div class="sw" id="certs">
+  <div class="sh rv"><span class="stag">Credentials</span><h2 class="stitle">Certifications &amp; <span class="ol">Learning</span></h2><div class="hline"></div></div>
+  <div class="cert-grid">
+    <div class="cert rv"><div class="cert-ico">🐍</div><div class="cert-txt"><h4>Crash Course on Python</h4><p>Google · Coursera</p></div></div>
+    <div class="cert rv d1"><div class="cert-ico">🤖</div><div class="cert-txt"><h4>AI for Everyone</h4><p>DeepLearning.AI · Coursera</p></div></div>
+    <div class="cert rv d2"><div class="cert-ico">✨</div><div class="cert-txt"><h4>Introduction to Generative AI</h4><p>Google Cloud Skills Boost</p></div></div>
+    <div class="cert rv d3"><div class="cert-ico">💡</div><div class="cert-txt"><h4>ChatGPT Playground for Beginners</h4><p>Intro to NLP AI</p></div></div>
+    <div class="cert rv d4"><div class="cert-ico">🗣️</div><div class="cert-txt"><h4>Intro to NLP AI</h4><p>DeepLearning.AI</p></div></div>
+    <div class="cert rv"><div class="cert-ico">☁️</div><div class="cert-txt"><h4>AI on Microsoft Azure</h4><p>Microsoft Learn</p></div></div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ TECH STACK GALAXY ═══════════════ -->
+<!-- ═══════════════ SOLAR SYSTEM TECH STACK (SLOW & SMOOTH) ═══════════════ -->
+<div class="solar-system-wrapper" id="techstack">
+  <div class="ss-header">
+    <span class="ss-tag">Toolbox</span>
+    <h2 class="ss-title">Tech <span class="ss-gold">Solar System</span></h2>
+    <div class="ss-line"></div>
+  </div>
+  
+  <div class="ss-container">
+    <!-- Sun -->
+    <div class="ss-sun">AI<br>STACK</div>
+    
+    <!-- Orbits -->
+    <div class="ss-orbit ss-orbit-1"></div>
+    <div class="ss-orbit ss-orbit-2"></div>
+    <div class="ss-orbit ss-orbit-3"></div>
+    <div class="ss-orbit ss-orbit-4"></div>
+    
+    <!-- Inner planets (slow) -->
+    <div class="ss-planet" style="--angle: 0deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 0s">
+      <div class="ss-planet-in" style="animation-delay: 0s">Python</div>
+    </div>
+    <div class="ss-planet" style="--angle: 60deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 3s">
+      <div class="ss-planet-in" style="animation-delay: 3s">PyTorch</div>
+    </div>
+    <div class="ss-planet" style="--angle: 120deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 6s">
+      <div class="ss-planet-in" style="animation-delay: 6s">TensorFlow</div>
+    </div>
+    <div class="ss-planet" style="--angle: 180deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 9s">
+      <div class="ss-planet-in" style="animation-delay: 9s">FastAPI</div>
+    </div>
+    <div class="ss-planet" style="--angle: 240deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 12s">
+      <div class="ss-planet-in" style="animation-delay: 12s">Docker</div>
+    </div>
+    <div class="ss-planet" style="--angle: 300deg; --radius: 110px; --duration: 18s; --size: 52px; --delay: 15s">
+      <div class="ss-planet-in" style="animation-delay: 15s">FAISS</div>
+    </div>
+    
+    <!-- Middle planets (slower) -->
+    <div class="ss-planet" style="--angle: 30deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 2s">
+      <div class="ss-planet-in" style="animation-delay: 2s">LangChain</div>
+    </div>
+    <div class="ss-planet" style="--angle: 90deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 7s">
+      <div class="ss-planet-in" style="animation-delay: 7s">LangGraph</div>
+    </div>
+    <div class="ss-planet" style="--angle: 150deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 12s">
+      <div class="ss-planet-in" style="animation-delay: 12s">Streamlit</div>
+    </div>
+    <div class="ss-planet" style="--angle: 210deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 17s">
+      <div class="ss-planet-in" style="animation-delay: 17s">MLflow</div>
+    </div>
+    <div class="ss-planet" style="--angle: 270deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 22s">
+      <div class="ss-planet-in" style="animation-delay: 22s">DVC</div>
+    </div>
+    <div class="ss-planet" style="--angle: 330deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 27s">
+      <div class="ss-planet-in" style="animation-delay: 27s">GitHub</div>
+    </div>
+    <div class="ss-planet" style="--angle: 330deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 27s">
+      <div class="ss-planet-in" style="animation-delay: 27s">DagsHub</div>
+    </div>
+    <div class="ss-planet" style="--angle: 330deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 27s">
+      <div class="ss-planet-in" style="animation-delay: 27s">Astronomer</div>
+    </div>
+    <div class="ss-planet" style="--angle: 330deg; --radius: 190px; --duration: 28s; --size: 62px; --delay: 27s">
+      <div class="ss-planet-in" style="animation-delay: 27s">RAG</div>
+    </div>
+
+    
+    <!-- Outer planets (very slow) -->
+    <div class="ss-planet" style="--angle: 15deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 4s">
+      <div class="ss-planet-in" style="animation-delay: 4s">Gemini</div>
+    </div>
+    <div class="ss-planet" style="--angle: 75deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 11s">
+      <div class="ss-planet-in" style="animation-delay: 11s">OpenAI</div>
+    </div>
+    <div class="ss-planet" style="--angle: 135deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 18s">
+      <div class="ss-planet-in" style="animation-delay: 18s">Hugging Face</div>
+    </div>
+    <div class="ss-planet" style="--angle: 195deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 25s">
+      <div class="ss-planet-in" style="animation-delay: 25s">CrewAI</div>
+    </div>
+    <div class="ss-planet" style="--angle: 255deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 32s">
+      <div class="ss-planet-in" style="animation-delay: 32s">Groq</div>
+    </div>
+    <div class="ss-planet" style="--angle: 315deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 39s">
+      <div class="ss-planet-in" style="animation-delay: 39s">LangSmith</div>
+    </div>
+    <div class="ss-planet" style="--angle: 315deg; --radius: 270px; --duration: 40s; --size: 72px; --delay: 39s">
+      <div class="ss-planet-in" style="animation-delay: 39s">GoogleADK</div>
+    </div>
+  </div>
+</div>
+
+<div class="ss-divider"></div>
+
+<style>
+  /* ═══ ALL CLASSES ARE ISOLATED WITH "ss-" PREFIX ═══ */
+  
+  /* Container */
+  .solar-system-wrapper {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(10, 16, 28, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 3rem;
+    padding: 2rem 1.5rem 2.8rem;
+    border: 1px solid rgba(100, 180, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Header */
+  .ss-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  
+  .ss-tag {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #7aa9ff;
+    background: rgba(60, 130, 255, 0.12);
+    padding: 0.3rem 1.2rem;
+    border-radius: 40px;
+    border: 1px solid rgba(80, 160, 255, 0.2);
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+  
+  .ss-title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #f0f7ff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 0.6rem;
+    margin: 0;
+  }
+  
+  .ss-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .ss-line {
+    width: 70px;
+    height: 3px;
+    margin: 0.6rem auto 0;
+    background: linear-gradient(90deg, transparent, #fbbf24, #f59e0b, transparent);
+    border-radius: 10px;
+  }
+  
+  /* Solar System Container */
+  .ss-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    height: 650px;
+    margin: 0 auto;
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    animation: ssFloat 15s ease-in-out infinite alternate;
+  }
+  
+  @keyframes ssFloat {
+    0% { transform: rotateX(-3deg) rotateY(-5deg) scale(1); }
+    100% { transform: rotateX(4deg) rotateY(7deg) scale(1.02); }
+  }
+  
+  /* Sun */
+  .ss-sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fbbf24, #f59e0b, #d97706);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+    box-shadow: 0 0 60px rgba(251, 191, 36, 0.6), 0 0 150px rgba(251, 191, 36, 0.3);
+    z-index: 20;
+    transform: translateZ(30px);
+    animation: ssSunPulse 6s ease-in-out infinite alternate;
+    border: 2px solid rgba(255, 200, 50, 0.3);
+    line-height: 1.3;
+    text-align: center;
+  }
+  
+  @keyframes ssSunPulse {
+    0% { box-shadow: 0 0 60px rgba(251, 191, 36, 0.5), 0 0 120px rgba(251, 191, 36, 0.2); transform: translateZ(30px) scale(1); }
+    100% { box-shadow: 0 0 100px rgba(251, 191, 36, 0.9), 0 0 200px rgba(251, 191, 36, 0.4); transform: translateZ(50px) scale(1.06); }
+  }
+  
+  /* Orbits */
+  .ss-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 200, 50, 0.08);
+    transform: translate(-50%, -50%) rotateX(75deg);
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+  
+  .ss-orbit-1 { width: 240px; height: 240px; border-color: rgba(255, 200, 50, 0.07); }
+  .ss-orbit-2 { width: 400px; height: 400px; border-color: rgba(255, 200, 50, 0.06); }
+  .ss-orbit-3 { width: 560px; height: 560px; border-color: rgba(255, 200, 50, 0.05); }
+  .ss-orbit-4 { width: 700px; height: 700px; border-color: rgba(255, 200, 50, 0.04); }
+  
+  /* Planets */
+  .ss-planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    animation: ssOrbitRotate var(--duration) linear infinite;
+    animation-delay: var(--delay);
+  }
+  
+  @keyframes ssOrbitRotate {
+    0% { transform: rotate(0deg) translateX(var(--radius)) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(var(--radius)) rotate(-360deg); }
+  }
+  
+  .ss-planet-in {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--size);
+    padding: 0.5rem 0.6rem;
+    background: rgba(12, 22, 42, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 60px;
+    border: 1px solid rgba(255, 200, 50, 0.15);
+    color: #fef3c7;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(251, 191, 36, 0.05);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    animation: ssPlanetFloat 4.5s ease-in-out infinite alternate;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+  
+  .ss-planet-in:hover {
+    background: rgba(30, 50, 80, 0.9);
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.3), 0 0 80px rgba(251, 191, 36, 0.1);
+    color: #fff;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  
+  @keyframes ssPlanetFloat {
+    0% { transform: translate(-50%, -50%) translateY(0px) translateZ(10px); }
+    100% { transform: translate(-50%, -50%) translateY(-12px) translateZ(35px); }
+  }
+  
+  /* Divider */
+  .ss-divider {
+    margin: 2rem auto 0;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    border-radius: 10px;
+    opacity: 0.3;
+  }
+  
+  /* Responsive */
+  @media (max-width: 700px) {
+    .solar-system-wrapper { padding: 1.5rem 1rem 2rem; }
+    .ss-title { font-size: 2rem; }
+    .ss-container { max-width: 480px; height: 480px; }
+    .ss-sun { width: 90px; height: 90px; margin: -45px 0 0 -45px; font-size: 0.9rem; }
+    .ss-orbit-1 { width: 180px; height: 180px; }
+    .ss-orbit-2 { width: 300px; height: 300px; }
+    .ss-orbit-3 { width: 420px; height: 420px; }
+    .ss-orbit-4 { width: 520px; height: 520px; }
+    .ss-planet { --size: 48px !important; }
+    .ss-planet-in { font-size: 0.65rem; padding: 0.25rem 0.35rem; width: var(--size); }
+  }
+  
+  @media (max-width: 500px) {
+    .ss-container { max-width: 350px; height: 350px; }
+    .ss-sun { width: 70px; height: 70px; margin: -35px 0 0 -35px; font-size: 0.7rem; }
+    .ss-orbit-1 { width: 130px; height: 130px; }
+    .ss-orbit-2 { width: 220px; height: 220px; }
+    .ss-orbit-3 { width: 310px; height: 310px; }
+    .ss-orbit-4 { width: 380px; height: 380px; }
+    .ss-planet { --size: 40px !important; }
+    .ss-planet-in { font-size: 0.5rem; padding: 0.15rem 0.2rem; width: var(--size); }
+    .ss-title { font-size: 1.5rem; }
+  }
+</style>
+
+<!-- ═══════════════ WORKFLOW ═══════════════ -->
+<div class="sw" id="workflow">
+  <div class="sh rv"><span class="stag">Process</span><h2 class="stitle">My AI <span class="ol">Workflow</span></h2><div class="hline"></div></div>
+  <div class="pipeline-flow rv">
+    <div class="pl-step"><span class="pl-num">1</span><span class="pl-label">Idea</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">2</span><span class="pl-label">Research</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">3</span><span class="pl-label">Dataset</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">4</span><span class="pl-label">Training</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">5</span><span class="pl-label">Evaluation</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">6</span><span class="pl-label">Deployment</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">7</span><span class="pl-label">Monitoring</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">8</span><span class="pl-label">Improvement</span></div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ ROADMAP ═══════════════ -->
+<div class="sw" id="roadmap">
+  <div class="sh rv"><span class="stag">What's Next</span><h2 class="stitle">Career <span class="ol">Roadmap</span></h2><div class="hline"></div></div>
+  <div class="pipeline-flow rv">
+    <div class="pl-step active"><span class="pl-num">●</span><span class="pl-label">Current</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">◇</span><span class="pl-label">AI Engineer</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">◇</span><span class="pl-label">LLM Engineer</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">◇</span><span class="pl-label">Research</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">◇</span><span class="pl-label">Open Source</span></div><span class="jarrow">→</span>
+    <div class="pl-step"><span class="pl-num">◇</span><span class="pl-label">Startup</span></div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ GITHUB ═══════════════ -->
+<div class="sw" id="github">
+  <div class="sh rv">
+    <span class="stag">Open Source</span>
+    <h2 class="stitle">GitHub <span class="ol">Projects</span></h2>
+    <div class="hline"></div>
+  </div>
+  <div class="gh-grid rv" id="ghGrid">
+    <div class="gh-card"><h4>fraud-detection-ml</h4><p>ML system for detecting fraudulent transactions using ensemble methods.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 ML</span></div></div>
+    <div class="gh-card"><h4>rag-pdf-chatbot</h4><p>LangChain + FAISS + Groq API chatbot for PDF document Q&amp;A.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 GenAI</span></div></div>
+    <div class="gh-card"><h4>brain-tumor-detection</h4><p>CNN-based MRI classifier for medical brain tumor detection.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 DL</span></div></div>
+    <div class="gh-card"><h4>multi-agent-ai</h4><p>LangGraph &amp; CrewAI powered multi-agent orchestration framework.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 Agents</span></div></div>
+    <div class="gh-card"><h4>lstm-text-prediction</h4><p>LSTM next word predictor trained on Sherlock Holmes dataset.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 NLP</span></div></div>
+    <div class="gh-card"><h4>ai-travel-agent</h4><p>Autonomous travel planning agent using CrewAI + Google ADK.</p><div class="gh-meta"><span>⭐ Python</span><span>🔀 Agents</span></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem" class="rv">
+    <a href="https://github.com/Muhammad-Ali5" target="_blank" class="btn bgo">View All Repos on GitHub ↗</a>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ TESTIMONIALS (template — replace with real quotes) ═══════════════ -->
+<div class="sw" id="testimonials">
+  <div class="sh rv">
+    <span class="stag">Testimonials</span>
+    <h2 class="stitle">What Professionals <span class="ol">Say</span></h2>
+    <div class="hline"></div>
+  </div>
+
+  <div class="testi-track">
+
+    <!-- Testimonial 1 -->
+    <div class="testi-card rv">
+      <div class="testi-quote">Technical Leadership</div>
+
+      <p>
+        "Muhammad consistently demonstrates exceptional problem-solving abilities
+        and a strong passion for Artificial Intelligence. His expertise in
+        Generative AI, LangGraph, and scalable backend development makes him a
+        valuable contributor to every project. He approaches challenges with
+        professionalism, creativity, and a continuous learning mindset."
+      </p>
+
+      <div class="testi-who">
+        <div class="testi-avatar">YK</div>
+        <div>
+          <div class="testi-name">Younus Khan</div>
+          <div class="testi-role">Founder & AI Engineer • AlgoHub</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="testi-card rv d1">
+      <div class="testi-quote">Team Collaboration</div>
+
+      <p>
+        "Working alongside Muhammad has always been an excellent experience.
+        He combines technical excellence with effective communication, actively
+        supports teammates, and consistently delivers high-quality AI solutions.
+        His dedication during hackathons and collaborative projects truly stands
+        out."
+      </p>
+
+      <div class="testi-who">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-name">Abdul Muhemin</div>
+          <div class="testi-role">Software Engineer • AlgoHub</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="testi-card rv d2">
+      <div class="testi-quote">Innovation & Development</div>
+
+      <p>
+        "Muhammad has a remarkable ability to transform innovative AI concepts
+        into production-ready applications. His expertise in Machine Learning,
+        LLMs, and modern AI frameworks enables him to build intelligent systems
+        that are both practical and impactful. He is dependable, detail-oriented,
+        and always eager to explore emerging technologies."
+      </p>
+
+      <div class="testi-who">
+        <div class="testi-avatar">ZU</div>
+        <div>
+          <div class="testi-name">Zaffer Ullah</div>
+          <div class="testi-role">Software Engineer • AlgoHub</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="sw" id="contact">
+  <div class="contact-grid">
+    <div class="col2 rv">
+      <span class="stag">Get In Touch</span>
+      <h2>Let's Build<br><span style="color:var(--accent)">Together</span></h2>
+      <div class="hline"></div>
+      <p>Open to AI engineering internships, research collaborations, freelance projects, and full-time opportunities. Let's create intelligent systems that matter.</p>
+      <div class="ci-list">
+        <a href="mailto:maliuetm507@gmail.com" class="clink"><span class="ci-ico">📧</span>maliuetm507@gmail.com</a>
+        <a href="https://www.linkedin.com/in/muhammad-ali-25a188290/" target="_blank" class="clink">
+          <span class="ci-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/></svg></span>
+          linkedin.com/in/muhammad-ali-25a188290
+        </a>
+        <a href="https://github.com/Muhammad-Ali5" target="_blank" class="clink">
+          <span class="ci-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></span>
+          github.com/Muhammad-Ali5
+        </a>
+        <a href="#" class="clink"><span class="ci-ico">📍</span>Peshawar, KP, Pakistan</a>
+      </div>
+    </div>
+    <form class="cform rv d2" id="contactForm">
+      <div class="fgrp"><label>Your Name</label><input type="text" name="name" placeholder="e.g. John Doe" required></div>
+      <div class="fgrp"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com" required></div>
+      <div class="fgrp"><label>Subject</label><input type="text" name="subject" placeholder="e.g. AI Project Collaboration"></div>
+      <div class="fgrp"><label>Message</label><textarea name="message" placeholder="Tell me about your project or opportunity..." required></textarea></div>
+      <button class="btn bf" type="submit" id="sendBtn">Send Message →</button>
+      <p id="sendNote" style="font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.05em;display:none"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <p>© 2025 <a href="#">Muhammad Ali</a> · AI Engineer · Peshawar, Pakistan</p>
+  <div class="fsoc">
+    <a href="https://github.com/Muhammad-Ali5" target="_blank" title="GitHub"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></a>
+    <a href="https://www.linkedin.com/in/muhammad-ali-25a188290/" target="_blank" title="LinkedIn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/></svg></a>
+    <a href="mailto:maliuetm507@gmail.com" title="Email" style="font-size:.65rem">✉</a>
+  </div>
+  <p><a href="mailto:maliuetm507@gmail.com">maliuetm507@gmail.com</a></p>
+</footer>
+
+<!-- ═══════════════ FLOATING AI ASSISTANT (bottom-right) ═══════════════ -->
+<button class="ai-fab" id="aiFab" aria-label="Open AI Assistant">
+  <div class="ai-fab-ring"></div>
+  <div class="ai-fab-dot"></div>
+  <svg class="ico-chat" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.94 2 11.7c0 2.63 1.4 4.98 3.6 6.56-.12.98-.53 2.44-1.5 3.74 0 0 2.2-.24 4.14-1.62.86.22 1.78.34 2.76.34 5.52 0 10-3.94 10-8.7S17.52 3 12 3z"/></svg>
+  <svg class="ico-close" viewBox="0 0 24 24"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4l-6.3 6.3-1.41-1.41L9.17 12 2.88 5.71 4.29 4.3l6.3 6.3 6.29-6.3z"/></svg>
+</button>
+
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-head">
+    <div class="ai-mini-orb"></div>
+    <div>
+      <div class="ai-panel-title">Ali's AI Assistant</div>
+      <div class="ai-panel-status">Online</div>
+    </div>
+    <button class="ai-panel-close" id="aiPanelClose" aria-label="Close">✕</button>
+  </div>
+  <div class="ai-panel-body">
+    <div class="ai-log" id="aiLog">
+      <div class="ai-msg bot">Hi, I'm Ali's AI assistant. Ask me about his projects, skills, experience, or how to get in touch.</div>
+    </div>
+    <div class="ai-suggest">
+      <button class="ai-chip" type="button" data-q="who">Who is Muhammad?</button>
+      <button class="ai-chip" type="button" data-q="projects">Projects?</button>
+      <button class="ai-chip" type="button" data-q="skills">Skills?</button>
+      <button class="ai-chip" type="button" data-q="resume">Resume?</button>
+      <button class="ai-chip" type="button" data-q="experience">Experience?</button>
+      <button class="ai-chip" type="button" data-q="hackathons">Hackathons?</button>
+      <button class="ai-chip" type="button" data-q="contact">Contact?</button>
+    </div>
+    <form class="ai-input-row" id="aiForm">
+      <input id="aiInput" type="text" placeholder="Type your question..." autocomplete="off">
+      <button type="submit" class="btn bf">Ask →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ── PREMIUM LOADER ── */
+(function(){
+  const loader=document.getElementById('loader'),fill=document.getElementById('loaderFill'),
+        txt=document.getElementById('loaderTxt'),pct=document.getElementById('loaderPct');
+  const msgs=['Loading AI Neural Network...','Loading AI Models...','Initializing Intelligence...','Loading Portfolio...','Preparing Experience...'];
+  let p=0,mi=0;
+  document.body.style.overflow='hidden';
+  txt.textContent=msgs[0];
+  const iv=setInterval(()=>{
+    p+=Math.random()*14+6;
+    if(p>=100){p=100;clearInterval(iv);}
+    fill.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
+    const idx=Math.min(msgs.length-1,Math.floor((p/100)*msgs.length));
+    if(idx!==mi){mi=idx;txt.textContent=msgs[idx];}
+    if(p>=100){
+      setTimeout(()=>{
+        loader.classList.add('done');
+        document.body.style.overflow='';
+      },250);
+    }
+  },180);
+  // Safety: never block the site for more than ~3.5s
+  setTimeout(()=>{loader.classList.add('done');document.body.style.overflow='';},3500);
+})();
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    b.style.transform=`translate(${x*0.18}px,${y*0.35}px)`;
+  });
+  b.addEventListener('mouseleave',()=>{b.style.transform='';});
+});
+
+/* ── SKILLS NEURAL CONNECTOR CANVAS ── */
+(function(){
+  const wrap=document.getElementById('skills');
+  const cv=document.getElementById('skNet');
+  if(!wrap||!cv)return;
+  const ctx=cv.getContext('2d');
+  function size(){
+    const r=wrap.getBoundingClientRect();
+    cv.width=r.width+32;cv.height=r.height+32;
+  }
+  function centers(){
+    const cards=[...wrap.querySelectorAll('.skcard')];
+    const wr=wrap.getBoundingClientRect();
+    return cards.map(c=>{
+      const r=c.getBoundingClientRect();
+      return {x:r.left-wr.left+r.width/2+16,y:r.top-wr.top+r.height/2+16};
+    });
+  }
+  function draw(){
+    size();
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const pts=centers();
+    ctx.strokeStyle='rgba(0,255,204,0.08)';ctx.lineWidth=1;
+    for(let i=0;i<pts.length;i++){
+      const j=(i+1)%pts.length;
+      ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();
+    }
+  }
+  draw();
+  window.addEventListener('resize',draw);
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)draw();});},{threshold:.1}).observe(wrap);
+})();
+
+/* ── LIVE AI ASSISTANT (floating widget) ── */
+(function(){
+  const fab=document.getElementById('aiFab'),panel=document.getElementById('aiPanel'),
+        closeBtn=document.getElementById('aiPanelClose'),
+        log=document.getElementById('aiLog'),form=document.getElementById('aiForm'),input=document.getElementById('aiInput');
+  if(!log||!form||!fab)return;
+  function togglePanel(open){
+    const willOpen = open===undefined ? !panel.classList.contains('open') : open;
+    panel.classList.toggle('open',willOpen);
+    fab.classList.toggle('open',willOpen);
+    if(willOpen)setTimeout(()=>input&&input.focus(),300);
+  }
+  fab.addEventListener('click',()=>togglePanel());
+  closeBtn?.addEventListener('click',()=>togglePanel(false));
+  document.addEventListener('click',e=>{
+    if(panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)){
+      togglePanel(false);
+    }
+  });
+  const kb=[
+    {k:['who','muhammad','ali','about'],a:"Muhammad Ali is an AI Engineer and Computer Science student at UET Mardan, specializing in Machine Learning, Deep Learning, NLP, Generative AI, and Agentic AI systems."},
+    {k:['who','muhammad','javed','about'],a:"He is Muhammad Ali's Father the Great personality and a great human being."},
+    {k:['project','projects','build','built'],a:"He's built 13+ projects — from RAG chatbots (LangChain + FAISS + Groq) to CNN-based medical detection systems, fraud detection, and LSTM text prediction. Check the Projects section above for the full showcase."},
+    {k:['skill','skills','stack','tech'],a:"Core skills: Python, TensorFlow, Keras, LangChain, LangGraph, CrewAI, RAG, FastAPI, Docker, and MLOps tooling like MLflow and DVC. See the Skills and Tech Galaxy sections for the complete stack."},
+    {k:['resume','cv'],a:"You can find contact details in the Contact section below to request his latest resume directly."},
+    {k:['experience','internship','internships','work'],a:"He's completed 3 internships — CodeAlpha, Uneeq Intern, and Elevvo — building chatbots, RAG pipelines, and multi-agent AI systems in production settings."},
+    {k:['hackathon','hackathons','competition'],a:"Muhammad is actively looking to compete in AI/ML hackathons — see the Hackathons section for what's coming next."},
+    {k:['contact','email','reach','hire'],a:"Reach him at maliuetm507@gmail.com or via LinkedIn / GitHub — links are in the Contact section below."}
+  ];
+  function reply(qRaw){
+    const q=qRaw.toLowerCase();
+    const hit=kb.find(e=>e.k.some(w=>q.includes(w)));
+    return hit?hit.a:"I don't have a specific answer for that yet, but feel free to explore the sections above, or reach out directly via the Contact section!";
+  }
+  function addMsg(text,cls){
+    const d=document.createElement('div');
+    d.className='ai-msg '+cls;d.textContent=text;
+    log.appendChild(d);log.scrollTop=log.scrollHeight;
+  }
+  function ask(q){
+    if(!q.trim())return;
+    addMsg(q,'user');
+    setTimeout(()=>addMsg(reply(q),'bot'),450);
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';ask(v);});
+  document.querySelectorAll('.ai-chip').forEach(chip=>{
+    chip.addEventListener('click',()=>ask(chip.textContent));
+  });
+})();
+
+/* ── CURSOR ── */
+const xc=document.getElementById('xc'),xcr=document.getElementById('xcr');
+let mx=-200,my=-200,lx=-200,ly=-200;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){
+  lx+=(mx-lx)*.13;ly+=(my-ly)*.13;
+  xc.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  xcr.style.transform=`translate(${lx-16}px,${ly-16}px)`;
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.skcard,.pcard,.cert,.gh-card,.feat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{xc.classList.add('h');xcr.classList.add('h')});
+  el.addEventListener('mouseleave',()=>{xc.classList.remove('h');xcr.classList.remove('h')});
+});
+
+/* ── PARTICLES CANVAS ── */
+const cv=document.getElementById('bgc'),ctx=cv.getContext('2d');
+let W,H;
+function rsz(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+rsz();window.addEventListener('resize',rsz);
+const pts=Array.from({length:80},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,
+  r:Math.random()*.9+.2,a:Math.random()*.2+.05
+}));
+function drawPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,255,204,${p.a})`;ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<80){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(0,255,204,${.05*(1-d/80)})`;ctx.lineWidth=.4;ctx.stroke()}
+  }
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+
+/* ── HAMBURGER ── */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mm');
+hbg?.addEventListener('click',()=>{const o=mob.classList.toggle('o');hbg.classList.toggle('o',o);document.body.style.overflow=o?'hidden':''});
+document.querySelectorAll('.ml').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('o');hbg.classList.remove('o');document.body.style.overflow=''}));
+
+/* ── COUNTER ── */
+function countUp(el,target){let n=0;const s=target/45;const t=setInterval(()=>{n+=s;if(n>=target){n=target;clearInterval(t)}el.textContent=Math.floor(n)+'+'},28)}
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(n=>countUp(n,+n.dataset.count));
+    obs.unobserve(e.target);
+  });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ── FORM ── */
+/* ── CONTACT FORM (real email delivery via FormSubmit) ── */
+(function(){
+  const form=document.getElementById('contactForm'),btn=document.getElementById('sendBtn'),note=document.getElementById('sendNote');
+  if(!form)return;
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const original=btn.textContent;
+    btn.disabled=true;btn.textContent='Sending...';
+    note.style.display='none';
+    try{
+      const data=new FormData(form);
+      data.append('_subject','New Portfolio Contact: '+(data.get('subject')||'New message'));
+      data.append('_captcha','false');
+      const res=await fetch('https://formsubmit.co/ajax/maliuetm507@gmail.com',{
+        method:'POST',
+        headers:{'Accept':'application/json'},
+        body:data
+      });
+      if(res.ok){
+        btn.textContent='✓ Message Sent!';btn.style.background='#00c853';btn.style.clipPath='none';
+        form.reset();
+      }else{
+        throw new Error('Request failed');
+      }
+    }catch(err){
+      btn.textContent='✕ Failed — Try Again';btn.style.background='#ff4d4d';
+      note.textContent='If this keeps failing, email maliuetm507@gmail.com directly.';
+      note.style.display='block';
+      setTimeout(()=>{btn.disabled=false;btn.textContent=original;btn.style.background='';btn.style.clipPath='';},2500);
+    }
+  });
+})();
+
+/* ── PHOTO GRACEFUL FALLBACK ── */
+// Photos reference photo.png placed next to HTML — fallback to monogram
+['heroPhoto','aboutPhoto'].forEach(id=>{
+  const img=document.getElementById(id);
+  if(img){
+    const fbId=id==='heroPhoto'?'photoFb':'aboutPhotoFb';
+    img.onerror=function(){
+      this.style.display='none';
+      const fb=document.getElementById(fbId);
+      if(fb)fb.style.display='flex';
+    };
+  }
+});
+</script>
+</body>
+</html>
