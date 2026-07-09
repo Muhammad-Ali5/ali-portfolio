@@ -151,6 +151,8 @@ nav.sc{background:rgba(2,6,8,.88);backdrop-filter:blur(24px);border-color:var(--
 .afc-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
 .about-body p{font-size:clamp(.8rem,1.4vw,.9rem);color:var(--muted);line-height:2;margin-bottom:1rem}
 .about-body p strong{color:var(--text)}.about-body p .hl{color:var(--accent)}
+.resume-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0 1.4rem}
+.resume-btn{padding:.72rem 1.2rem;font-size:.68rem}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
 .tag{font-family:'JetBrains Mono',monospace;font-size:.57rem;padding:.28rem .65rem;border:1px solid var(--border);color:rgba(0,255,204,.7);background:rgba(0,255,204,.04);transition:all .2s;letter-spacing:.03em}
 .tag:hover{background:rgba(0,255,204,.1);border-color:var(--accent)}
@@ -485,7 +487,7 @@ footer a{color:var(--accent);text-decoration:none}
 
   <!-- HERO TEXT (left side) -->
   <div class="hero-content">
-    <div class="h-badge">AI Engineer &amp; ML Practitioner</div>
+    <div class="h-badge">AI Engineer & Building intelligent systems</div>
     <h1 class="h-name">
       <span class="solid">Muhammad</span>
       <span class="outline">Ali</span>
@@ -525,8 +527,8 @@ footer a{color:var(--accent);text-decoration:none}
 
 <!-- ═══════════════ STATS ═══════════════ -->
 <div class="stats rv">
-  <div class="stc"><span class="stn" data-count="13">0</span><span class="stl">Projects Built</span></div>
-  <div class="stc"><span class="stn" data-count="3">0</span><span class="stl">Internships</span></div>
+  <div class="stc"><span class="stn" data-count="20">0</span><span class="stl">Advanced Projects Built</span></div>
+  <div class="stc"><span class="stn" data-count="4">0</span><span class="stl">Internships</span></div>
   <div class="stc"><span class="stn" data-count="6">0</span><span class="stl">Certifications</span></div>
   <div class="stc"><span class="stn" data-count="20">0</span><span class="stl">Technologies</span></div>
 </div>
@@ -548,10 +550,15 @@ footer a{color:var(--accent);text-decoration:none}
       <p>I specialize in building real-world AI-powered systems from <strong>intelligent chatbots and RAG pipelines</strong> to <strong>multi-agent AI systems</strong> using LangGraph and CrewAI. My work spans Machine Learning, Deep Learning, NLP, and Generative AI.</p>
       <p>I've completed internships at <span class="hl">CodeAlpha, Uneeq Intern, and Elevvo</span>, building production-ready AI applications. My goal is to contribute to <strong>next-generation AI technologies</strong> at top tech companies and research labs worldwide.</p>
       <p>Based in <strong>Peshawar, Khyber Pakhtunkhwa, Pakistan</strong>  open to remote and global opportunities.</p>
+      <div class="resume-actions">
+        <a href="M-Ali CV1.pdf" target="_blank" rel="noopener" class="btn bf resume-btn">View Resume</a>
+        <a href="M-Ali CV1.pdf" download="M-Ali-CV.pdf" class="btn bgo resume-btn">Download Resume</a>
+      </div>
       <div class="tags">
         <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
         <span class="tag">CrewAI</span><span class="tag">RAG</span><span class="tag">TensorFlow</span>
         <span class="tag">Keras</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
+        <span class="tag">Keras</span><span class="tag">FastAPI</span><span class="tag">React</span>
         <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">MLflow</span>
       </div>
     </div>
@@ -606,7 +613,7 @@ footer a{color:var(--accent);text-decoration:none}
 
 <!-- ═══════════════ FEATURED PROJECTS ═══════════════ -->
 <!-- ═══════════════ PROFESSIONAL PROJECTS (REALISTIC IMAGES) ═══════════════ -->
-<div class="ps-wrapper">
+<div class="ps-wrapper" id="projects">
   <div class="ps-header">
     <span class="ps-tag">Portfolio</span>
     <h2 class="ps-title">Featured <span class="ps-grad">Projects</span></h2>
@@ -1520,7 +1527,7 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="#" class="clink"><span class="ci-ico">📍</span>Peshawar, KP, Pakistan</a>
       </div>
     </div>
-    <form class="cform rv d2" id="contactForm">
+    <form class="cform rv d2" id="contactForm" novalidate>
       <div class="fgrp"><label>Your Name</label><input type="text" name="name" placeholder="e.g. John Doe" required></div>
       <div class="fgrp"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com" required></div>
       <div class="fgrp"><label>Subject</label><input type="text" name="subject" placeholder="e.g. AI Project Collaboration"></div>
@@ -1660,41 +1667,99 @@ document.querySelectorAll('.btn').forEach(b=>{
     fab.classList.toggle('open',willOpen);
     if(willOpen)setTimeout(()=>input&&input.focus(),300);
   }
-  fab.addEventListener('click',()=>togglePanel());
-  closeBtn?.addEventListener('click',()=>togglePanel(false));
+  fab.addEventListener('click',e=>{e.stopPropagation();togglePanel();});
+  panel?.addEventListener('click',e=>e.stopPropagation());
+  closeBtn?.addEventListener('click',e=>{e.stopPropagation();togglePanel(false);});
   document.addEventListener('click',e=>{
     if(panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)){
       togglePanel(false);
     }
   });
-  const kb=[
-    {k:['who','muhammad','ali','about'],a:"Muhammad Ali is an AI Engineer and Computer Science student at UET Mardan, specializing in Machine Learning, Deep Learning, NLP, Generative AI, and Agentic AI systems."},
-    {k:['who','muhammad','javed','about'],a:"He is Muhammad Ali's Father the Great personality and a great human being."},
-    {k:['project','projects','build','built'],a:"He's built 13+ projects — from RAG chatbots (LangChain + FAISS + Groq) to CNN-based medical detection systems, fraud detection, and LSTM text prediction. Check the Projects section above for the full showcase."},
-    {k:['skill','skills','stack','tech'],a:"Core skills: Python, TensorFlow, Keras, LangChain, LangGraph, CrewAI, RAG, FastAPI, Docker, and MLOps tooling like MLflow and DVC. See the Skills and Tech Galaxy sections for the complete stack."},
-    {k:['resume','cv'],a:"You can find contact details in the Contact section below to request his latest resume directly."},
-    {k:['experience','internship','internships','work'],a:"He's completed 3 internships — CodeAlpha, Uneeq Intern, and Elevvo — building chatbots, RAG pipelines, and multi-agent AI systems in production settings."},
-    {k:['hackathon','hackathons','competition'],a:"Muhammad is actively looking to compete in AI/ML hackathons — see the Hackathons section for what's coming next."},
-    {k:['contact','email','reach','hire'],a:"Reach him at maliuetm507@gmail.com or via LinkedIn / GitHub — links are in the Contact section below."}
-  ];
+  const state={topic:null,lastIntent:null};
+  function normalize(text){return (text||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
+  function detectIntent(q){
+    const n=normalize(q);
+    if(/\b(hi|hello|hey|good morning|good evening|greetings)\b/.test(n))return'greeting';
+    if(/\b(who|about|yourself|intro|profile|muhammad|ali)\b/.test(n))return'about';
+    if(/\b(project|projects|built|build|portfolio|work)\b/.test(n))return'projects';
+    if(/\b(skill|skills|stack|tech|tool|tools|language|languages)\b/.test(n))return'skills';
+    if(/\b(resume|cv|pdf)\b/.test(n))return'resume';
+    if(/\b(experience|internship|internships|career|job|work history)\b/.test(n))return'experience';
+    if(/\b(hackathon|hackathons|competition|contest)\b/.test(n))return'hackathons';
+    if(/\b(contact|email|reach|hire|collaborat|opportunity|message)\b/.test(n))return'contact';
+    if(/\b(tell me more|more about|explain|detail|details|what else)\b/.test(n))return state.topic ? state.topic : 'clarify';
+    return'general';
+  }
   function reply(qRaw){
-    const q=qRaw.toLowerCase();
-    const hit=kb.find(e=>e.k.some(w=>q.includes(w)));
-    return hit?hit.a:"I don't have a specific answer for that yet, but feel free to explore the sections above, or reach out directly via the Contact section!";
+    const q=normalize(qRaw);
+    const intent=detectIntent(qRaw);
+    state.lastIntent=intent;
+
+    if(intent==='greeting'){
+      state.topic='about';
+      return "Hi! I’m Ali’s AI assistant. I can quickly help with his background, projects, skills, internships, hackathons, and contact details.";
+    }
+    if(intent==='about'){
+      state.topic='about';
+      return "Muhammad Ali is an AI Engineer and Computer Science student at UET Mardan, focused on Machine Learning, Deep Learning, NLP, Generative AI, and Agentic AI systems.";
+    }
+    if(intent==='projects'){
+      state.topic='projects';
+      return "He’s built 13+ projects, including RAG chatbots, medical image detection systems, fraud detection models, LSTM text prediction, and other AI-driven applications. The Projects section above has the full showcase.";
+    }
+    if(intent==='skills'){
+      state.topic='skills';
+      return "His core stack includes Python, TensorFlow, Keras, LangChain, LangGraph, RAG, FastAPI, Docker, and MLOps tools like MLflow and DVC. He also works heavily with NLP, computer vision, and Generative AI.";
+    }
+    if(intent==='resume'){
+      state.topic='resume';
+      return "You can request his latest resume through the Contact section below, or reach out directly at maliuetm507@gmail.com.";
+    }
+    if(intent==='experience'){
+      state.topic='experience';
+      return "He has completed internships in AI and machine learning environments and has hands-on experience building chatbots, RAG pipelines, and multi-agent AI systems in practical settings.";
+    }
+    if(intent==='hackathons'){
+      state.topic='hackathons';
+      return "He is actively interested in AI and ML hackathons and enjoys building real solutions quickly under time pressure. The Hackathons section highlights his direction and goals.";
+    }
+    if(intent==='contact'){
+      state.topic='contact';
+      return "You can reach him at maliuetm507@gmail.com, connect on LinkedIn, or visit the GitHub links in the Contact section below.";
+    }
+    if(intent==='clarify'){
+      return "I can go deeper on his projects, skills, background, internships, or contact details. Try asking about one of those directly.";
+    }
+    state.topic='general';
+    return "I can help with Muhammad Ali’s background, experience, projects, skills, and how to contact him. Try asking: 'Tell me about his projects' or 'What skills does he have?'";
   }
   function addMsg(text,cls){
     const d=document.createElement('div');
-    d.className='ai-msg '+cls;d.textContent=text;
-    log.appendChild(d);log.scrollTop=log.scrollHeight;
+    d.className='ai-msg '+cls;
+    d.textContent=text;
+    log.appendChild(d);
+    log.scrollTop=log.scrollHeight;
   }
   function ask(q){
     if(!q.trim())return;
     addMsg(q,'user');
-    setTimeout(()=>addMsg(reply(q),'bot'),450);
+    const typing=document.createElement('div');
+    typing.className='ai-msg bot';
+    typing.textContent='Thinking...';
+    log.appendChild(typing);
+    log.scrollTop=log.scrollHeight;
+    setTimeout(()=>{
+      typing.remove();
+      const answer=reply(q);
+      addMsg(answer,'bot');
+      if(!answer.toLowerCase().includes('try asking')){
+        addMsg('Want a deeper overview of his projects, skills, or experience?', 'bot');
+      }
+    },700);
   }
   form.addEventListener('submit',e=>{e.preventDefault();const v=input.value;input.value='';ask(v);});
   document.querySelectorAll('.ai-chip').forEach(chip=>{
-    chip.addEventListener('click',()=>ask(chip.textContent));
+    chip.addEventListener('click',()=>{ask(chip.dataset.q || chip.textContent);togglePanel(true);});
   });
 })();
 
@@ -1762,34 +1827,59 @@ const obs=new IntersectionObserver(entries=>{
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
 /* ── FORM ── */
-/* ── CONTACT FORM (real email delivery via FormSubmit) ── */
+/* ── CONTACT FORM (reliable static-page submission with fallback) ── */
 (function(){
   const form=document.getElementById('contactForm'),btn=document.getElementById('sendBtn'),note=document.getElementById('sendNote');
-  if(!form)return;
+  if(!form||!btn||!note)return;
+
+  const original=btn.textContent;
+  const endpoint='https://formsubmit.co/ajax/maliuetm507@gmail.com';
+
+  function showNote(message,isError=false){
+    note.textContent=message;
+    note.style.display='block';
+    note.style.color=isError?'#ff7b72':'#00ffcc';
+  }
+
   form.addEventListener('submit',async(e)=>{
     e.preventDefault();
-    const original=btn.textContent;
+
+    const data=new FormData(form);
+    const name=(data.get('name')||'').toString().trim();
+    const email=(data.get('email')||'').toString().trim();
+    const subject=(data.get('subject')||'New message').toString().trim();
+    const message=(data.get('message')||'').toString().trim();
+
+    if(!name||!email||!message){
+      showNote('Please fill in your name, email, and message.',true);
+      return;
+    }
+
     btn.disabled=true;btn.textContent='Sending...';
     note.style.display='none';
+
     try{
-      const data=new FormData(form);
-      data.append('_subject','New Portfolio Contact: '+(data.get('subject')||'New message'));
-      data.append('_captcha','false');
-      const res=await fetch('https://formsubmit.co/ajax/maliuetm507@gmail.com',{
-        method:'POST',
-        headers:{'Accept':'application/json'},
-        body:data
-      });
+      const payload=new URLSearchParams();
+      payload.set('_subject','New Portfolio Contact: '+subject);
+      payload.set('_captcha','false');
+      payload.set('_template','table');
+      payload.set('name',name);
+      payload.set('email',email);
+      payload.set('subject',subject);
+      payload.set('message',message);
+
+      const res=await fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:payload.toString(),mode:'cors'});
+
       if(res.ok){
         btn.textContent='✓ Message Sent!';btn.style.background='#00c853';btn.style.clipPath='none';
         form.reset();
+        showNote('Thanks! Your message was sent successfully.');
       }else{
         throw new Error('Request failed');
       }
     }catch(err){
-      btn.textContent='✕ Failed — Try Again';btn.style.background='#ff4d4d';
-      note.textContent='If this keeps failing, email maliuetm507@gmail.com directly.';
-      note.style.display='block';
+      btn.textContent='✕ Try Again';btn.style.background='#ff4d4d';btn.style.clipPath='none';
+      showNote('The mail service was not reachable. Please email maliuetm507@gmail.com directly.',true);
       setTimeout(()=>{btn.disabled=false;btn.textContent=original;btn.style.background='';btn.style.clipPath='';},2500);
     }
   });
