@@ -407,6 +407,30 @@ footer a{color:var(--accent);text-decoration:none}
   .pl-step{min-width:72px}
 }
 </style>
+<style>
+/* ── PORTFOLIO JOURNEY ADDITIONS ── */
+.journey-extra{max-width:1300px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem) clamp(3rem,6vw,6rem);position:relative;z-index:1}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.extra-card{background:var(--card);border:1px solid var(--border);padding:1.35rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.extra-card:hover{transform:translateY(-4px);border-color:var(--borderh)}
+.extra-card h3{font-family:'Orbitron',monospace;font-size:.83rem;color:var(--text);margin:.35rem 0 .55rem;line-height:1.5}
+.extra-card p{font-size:.77rem;color:var(--muted);line-height:1.85}
+.extra-kicker{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+.extra-meta{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:.7rem;line-height:1.8}
+.extra-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.extra-links a{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(0,255,204,.25);padding-bottom:2px}
+.extra-links a:hover{border-color:var(--accent)}
+.edu-panel{display:grid;grid-template-columns:1.4fr .6fr;gap:1rem;align-items:stretch}
+.edu-main,.edu-side{background:var(--card);border:1px solid var(--border);padding:clamp(1.3rem,3vw,2rem)}
+.edu-main h3{font-family:'Orbitron',monospace;font-size:1rem;margin:.55rem 0;color:var(--text)}
+.edu-main p,.edu-side p{font-size:.78rem;color:var(--muted);line-height:1.9}
+.edu-side{display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+.edu-number{font-family:'Orbitron',monospace;font-size:2rem;color:var(--accent);font-weight:900}
+.hack-detail{margin-top:1.2rem;padding:1.25rem;background:rgba(0,255,204,.025);border:1px solid var(--border)}
+.hack-detail h4{font-family:'Orbitron',monospace;font-size:.82rem;color:var(--accent);margin-bottom:.55rem}
+.hack-detail p{font-size:.77rem;color:var(--muted);line-height:1.85}
+@media(max-width:700px){.edu-panel{grid-template-columns:1fr}.extra-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -446,7 +470,8 @@ footer a{color:var(--accent);text-decoration:none}
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
-    <a href="#internships">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#professional-experience">Experience</a>
     <a href="#contact" class="ncta">Contact</a>
   </div>
   <div class="nso">
@@ -467,7 +492,10 @@ footer a{color:var(--accent);text-decoration:none}
   <a href="#skills" class="ml">Skills</a>
   <a href="#projects" class="ml">Projects</a>
   <a href="#roadmap" class="ml">Roadmap</a>
-  <a href="#internships" class="ml">Experience</a>
+  <a href="#professional-experience" class="ml">Experience</a>
+  <a href="#education" class="ml">Education</a>
+  <a href="#hackathons" class="ml">Hackathons</a>
+  <a href="#internships" class="ml">Internships</a>
   <a href="#certs" class="ml">Certs</a>
   <a href="#contact" class="ml">Contact</a>
   <div class="mms">
@@ -1012,10 +1040,65 @@ footer a{color:var(--accent);text-decoration:none}
     <span class="hack-note">
       🏅 Winner • AI Innovation • Team Collaboration • Rapid Prototyping
     </span>
+
+    <div class="hack-detail">
+      <h4>Featured Project: Maahifazat AI</h4>
+      <p><strong>Offline Maternal and Newborn Risk Detection and Emergency Referral Platform.</strong> Built for AI Hackathon Pakistan 2026, organized by Alibaba Cloud and Cognix at FAST-NUCES Islamabad. The project focuses on supporting maternal and newborn risk identification and emergency referral in low-connectivity settings.</p>
+      <p class="extra-meta">TEAM: ALGO TITANS · Muhammad Ali · Muhammad Yonas Khan · Zafar Ullah</p>
+      <div class="extra-links"><a href="https://github.com/Zafar488/MaHifzat-Ai" target="_blank" rel="noopener">View project on GitHub ↗</a></div>
+    </div>
   </div>
 </div>
 
 <div class="div-line"></div>
+
+<!-- ═══════════════ PROFESSIONAL EXPERIENCE ═══════════════ -->
+<div class="div-line"></div>
+<div class="sw" id="professional-experience">
+  <div class="sh rv">
+    <span class="stag">Professional Work</span>
+    <h2 class="stitle">Professional <span class="ol">Experience</span></h2>
+    <div class="hline"></div>
+  </div>
+  <div class="tl">
+    <div class="tli rv">
+      <div class="tl-date">Internship</div>
+      <h3>Generative AI Intern</h3>
+      <div class="co">DecodeLabs · Egypt</div>
+      <p>Worked on generative AI applications, retrieval-augmented generation, image-generation models, chatbots, and AI agents.</p>
+    </div>
+    <div class="tli rv d1">
+      <div class="tl-date">Present</div>
+      <h3>Full-Stack AI Engineer</h3>
+      <div class="co">AlgoHub</div>
+      <p>Building end-to-end AI applications with Python, FastAPI, and modern AI frameworks. Working on LLM-powered applications, RAG pipelines, and agentic workflows using LangChain and LangGraph, while integrating backend APIs, external services, and React interfaces. Focus areas include prompt design, retrieval quality, API development, and application delivery with Git and Docker.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">React</span><span class="tag">Docker</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ EDUCATION ═══════════════ -->
+<div class="div-line"></div>
+<div class="sw" id="education">
+  <div class="sh rv">
+    <span class="stag">Academic Background</span>
+    <h2 class="stitle">Education <span class="ol">&amp; Learning</span></h2>
+    <div class="hline"></div>
+  </div>
+  <div class="edu-panel rv">
+    <div class="edu-main">
+      <span class="extra-kicker">2023 – 2027 · Currently Enrolled</span>
+      <h3>BS Computer Science · Artificial Intelligence</h3>
+      <p>University of Engineering and Technology (UET), Mardan</p>
+      <p>Coursework and practical learning focused on artificial intelligence, machine learning, deep learning, data science, and software development. Alongside academic study, building full-stack AI applications and participating in collaborative projects and hackathons.</p>
+    </div>
+    <div class="edu-side">
+      <span class="extra-kicker">Current Academic Standing</span>
+      <span class="edu-number">3.33</span>
+      <p>CGPA · 7th Semester</p>
+    </div>
+  </div>
+</div>
 
 <!-- ═══════════════ INTERNSHIPS ═══════════════ -->
 <div class="sw" id="internships">
@@ -1024,19 +1107,19 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="tli rv">
       <div class="tl-date">2024</div>
       <h3>AI Engineering Intern</h3>
-      <div class="co">CodeAlpha</div>
+      <div class="co">CodeAlpha · India</div>
       <p>Built ML and Deep Learning projects including classification models and NLP systems. Worked on real-world datasets to develop production-ready AI applications.</p>
     </div>
     <div class="tli rv d1">
       <div class="tl-date">2024</div>
       <h3>AI/ML Intern</h3>
-      <div class="co">Uneeq Intern</div>
+      <div class="co">Uneeq · Egypt</div>
       <p>Developed AI-powered chatbots and RAG-based document Q&amp;A systems. Gained hands-on experience with LangChain, FAISS, and Groq API.</p>
     </div>
     <div class="tli rv d2">
       <div class="tl-date">2024–2025</div>
       <h3>Generative AI Intern</h3>
-      <div class="co">Elevvo</div>
+      <div class="co">Elevvo · Egypt</div>
       <p>Focused on Generative AI and Agentic AI development. Built multi-agent systems using LangGraph and CrewAI, and worked on deploying AI solutions with FastAPI and Docker.</p>
     </div>
   </div>
@@ -1540,7 +1623,7 @@ footer a{color:var(--accent);text-decoration:none}
 
 <!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
-  <p>© 2025 <a href="#">Muhammad Ali</a> · AI Engineer · Peshawar, Pakistan</p>
+  <p>© 2026 <a href="#">Muhammad Ali</a> · AI Engineer · Peshawar, Pakistan</p>
   <div class="fsoc">
     <a href="https://github.com/Muhammad-Ali5" target="_blank" title="GitHub"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></a>
     <a href="https://www.linkedin.com/in/muhammad-ali-25a188290/" target="_blank" title="LinkedIn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/></svg></a>
